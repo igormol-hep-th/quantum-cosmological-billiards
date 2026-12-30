@@ -1,0 +1,216 @@
+% Standalone source for the public problem. Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,british]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,babel,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[margin=27mm,top=28mm,bottom=27mm,headheight=23pt,headsep=9mm,footskip=14mm]{geometry}
+\usepackage{fancyhdr,titlesec}
+\definecolor{ink}{RGB}{21,49,72}
+\definecolor{sea}{RGB}{4,104,98}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Problem II. Can a Hamiltonian describe the quantum dynamics of a cosmological singularity?},pdfsubject={Quantum cosmology and the Langlands programme. Problem statement.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\textbf{PROBLEM II}\quad/\quad QUANTUM COSMOLOGY}
+\fancyhead[R]{\small\itshape\color{ink}Problem statement}
+\fancyfoot[L]{\small\color{ink}Cosmological billiards and the Langlands programme}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .6pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection.}}{.4em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{}{0pt}{}
+\titlespacing{\section}{0pt}{0pt}{9pt}
+\titlespacing{\subsection}{0pt}{12pt}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.1}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathfrak p}
+\newcommand{\aaa}{\mathfrak a}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\AI}{\operatorname{AI}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\rad}{\vartheta}
+\newcommand{\ch}{\chi_n}
+\newcommand{\prompt}[1]{\textbf{\textcolor{sea}{#1}}\enspace}
+\begin{document}
+\pdfbookmark[1]{The question}{question}
+{\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Can a Hamiltonian describe the quantum\\
+dynamics of a cosmological singularity?\par}
+\medskip
+Let us prepare a standing wave in a cavity and move a small detector across a nodal surface. The response vanishes and then reappears with the opposite phase. We have kept the frequency fixed throughout. Had we wanted to measure the spectrum of the cavity, we might instead have varied the frequency of a source and looked for resonances. What could justify interpreting a zero of a wave amplitude as an energy level?
+
+A version of this question arises in quantum cosmology. Near a spacelike singularity the gravitational field at a spatial point can, under suitable assumptions, be described by a particle moving freely between reflecting walls in hyperbolic space. Quantisation gives a boundary value problem for the Wheeler--DeWitt wavefunction.
+
+In the four-dimensional Einstein--Maxwell--axion--dilaton model studied by De Clerck, Hartnoll and Yang, the reflections are related to the arithmetic of the Gaussian integers. One can resolve a single gravitational mode into angular harmonics and analyse its dependence on scale by a Mellin transform. Each harmonic then poses a spectral question of its own.
+
+\subsection*{The proposed identification}
+Fix the gravitational frequency $\eps$ and a positive angular harmonic $n$. Write $t$ for the Fourier variable conjugate to the logarithm of scale and $D_n(t)$ for the completed arithmetic factor extracted from the wave. We shall define it directly from the gravitational data in Sec.~\ref{sec:projection}.
+
+\begin{quote}
+\large\color{ink}
+Can the zeros of $D_n(t)$, counted with multiplicity, be precisely the energy levels of one self-adjoint Hamiltonian in the variable $t$?
+\end{quote}
+
+The word \emph{one} matters. The physical boundary condition requires an odd combination of a wave and its reflection. A spectral interpretation for either wave separately would still leave us with the problem of describing the combination selected by the wall.
+
+The proposal concerns an auxiliary Hamiltonian. We must also ask how any such operator would be related to evolution in a gravitational clock. The first case to examine is $n=4$.
+
+\vfill
+{\color{sea}\hrule height .55pt}
+\smallskip
+\textbf{Project status.} I will upload the solutions to the project repository later.
+
+\newpage
+\section{The gravitational billiard}
+In signature $(-,+,+,+)$ let $g$ denote the spacetime metric, $R_g$ its scalar curvature, $a$ the axion, $\phi$ the dilaton and $F_{\mu\nu}$ the Maxwell field strength. In units absorbing the gravitational coupling the action is
+\begin{equation}
+ S=\int\sqrt{-g}\left[R_g-(\partial\phi)^2-\tfrac12\e^{2\sqrt2\phi}(\partial a)^2
+ -\tfrac14\e^{\sqrt2\phi}F_{\mu\nu}F^{\mu\nu}\right]\dd^4x .
+\end{equation}
+We adopt the Belinski--Khalatnikov--Lifshitz approximation at one spatial point and the limit in which the exponential potentials become sharp walls. Write the three spatial scale factors as $\e^{-\beta_j}$. The axion and Maxwell field enter the wall conditions. Between reflections, the conjugate momenta satisfy the constraint
+\begin{equation}
+ 0=\sum_{j=1}^3p_j^2-\frac12\left(\sum_{j=1}^3p_j\right)^2+p_\phi^2,
+ \qquad 0\leq\frac{\phi}{\sqrt2}\leq\beta_1\leq\beta_2\leq\beta_3.
+ \label{constraint}
+\end{equation}
+
+\subsection*{Coordinates and boundary conditions}
+Use the logarithmic radial variable $\tau$ as an internal time. With $z=x_1+\ii x_2$, $y>0$ and $r^2=|z|^2+y^2$, the change of variables is
+\begin{equation}
+ (\beta_1,\beta_2,\beta_3,\phi)
+ =\frac{\e^\tau}{\sqrt2\,y}(x_1,1-x_1,r^2-x_1,\sqrt2 x_2).
+\end{equation}
+The inverse of the momentum quadratic form in \eqref{constraint} defines the metric on configuration space. In these coordinates the metric and the allowed region at fixed $\tau$ are
+\begin{align}
+ \dd\ell^2&=\e^{2\tau}(-\dd\tau^2+h),\qquad
+ h=\frac{\dd x_1^2+\dd x_2^2+\dd y^2}{y^2},\\
+ \B&=\{(z,y)\in\HH^3:0\leq x_2\leq x_1\leq\tfrac12,\ r^2\geq1\}.
+ \label{chamber}
+\end{align}
+Here $\HH^3$ denotes the upper half-space equipped with the hyperbolic metric $h$. The spherical wall $r=1$ corresponds to $\beta_2=\beta_3$. Require the wave to vanish at all four walls.
+
+\subsection*{The two frequencies}
+Use the flat DeWitt ordering before changing coordinates. Let $A_\B$ be the Dirichlet realisation of $-\Delta_h$ on $L^2(\B,y^{-3}\dd x_1\dd x_2\dd y)$, defined by closure of the energy form on smooth functions of compact support in the interior. The separated Wheeler--DeWitt equation reads
+\begin{align}
+ \Psi(\tau,z,y)&=\e^{-\tau}\e^{\pm\ii\eps\tau}\psi(z,y),\\
+ A_\B\psi&=(1+\eps^2)\psi,\qquad \psi|_{\partial\B}=0,\\
+ A_\B&=-y^2(\partial_{x_1}^2+\partial_{x_2}^2+\partial_y^2)+y\partial_y .
+\end{align}
+Fix a mode with real $\eps>0$. In the experiment proposed here, varying $t$ analyses the dependence of this same mode on $u=\log r$. The coordinate $u$ belongs to the hyperbolic space at fixed $\tau$. A dilatation of that space need not preserve the chamber \eqref{chamber}.
+
+\newpage
+\section{Which wave does the wall select?}\label{sec:projection}
+Let $K=\Q(\ii)$ and $\OO=\Z[\ii]$. Extend a Dirichlet wave across each wall with a change of sign. Products of two wall reflections generate the group $\Gamma=\PGL_2(\OO)$. This gives the arithmetic quotient $X=\Gamma\backslash\HH^3$. On functions on $X$, define the reflection and the odd projection by
+\begin{equation}
+ (Rf)(z,y)=f(-\bar z,y),\qquad P_-=\tfrac12(I-R).
+\end{equation}
+A Hecke operator $T_{\PP}$ sums values at a finite set of arithmetically related points. The operators are indexed by prime ideals $\PP$ and commute with the Laplacian. For $\PP=(\varpi)$, use the normalisation
+\begin{equation}
+ T_{\PP} f(z,y)=\frac{1}{|\varpi|}\left[
+ f(\varpi z,|\varpi|y)+\sum_{b\bmod\varpi}
+ f\left(\frac{z+b}{\varpi},\frac{y}{|\varpi|}\right)\right].
+\end{equation}
+Under reflection $RT_{\PP}R^{-1}=T_{\bar\PP}$. Conjugate prime ideals may be distinct. Determine when the projector $P_-$ preserves the Hecke eigenvalue equations.
+
+\subsection*{One projected mode}
+Choose a full-level spherical Hecke--Maass cusp eigenform $f$ on $X$ of Laplace eigenvalue $1+\eps^2$. Thus $f$ is a simultaneous eigenfunction of the Hecke operators, with zero constant Fourier coefficient at the cusp. Write $c_\mu=c_{(\mu)}$ for its normalised real Hecke coefficients, with $c_1=1$. Our convention for the Fourier expansion is
+\begin{equation}
+ f(z,y)=\sum_{0\ne\mu\in\OO} c_\mu\,y K_{\ii\eps}(2\pi|\mu|y)\,
+ \exp\{2\pi\ii\re(\ii\mu z)\},
+\end{equation}
+where $K_{\ii\eps}$ is the modified Bessel function. Take $\psi=P_-f\ne0$. We use $\psi$ for both the restricted wave and its odd extension. The corresponding coefficients are $b_\mu=(c_\mu-c_{\bar\mu})/2$.
+
+\subsection*{Extracting an amplitude from the wave}
+Write $z=r\sin\rad\,\e^{\ii\varphi}$ and $y=r\cos\rad$, with $0\leq\rad<\pi/2$. The quarter-turn symmetry allows harmonics divisible by four. Oddness removes the constant harmonic. For $n=4,8,\ldots$, set
+\begin{align}
+ \psi_n(r,\rad)&=\int_0^{2\pi}\e^{\ii n\varphi}\psi(z,y)\,\dd\varphi,\\
+ g_n(u)&=\frac{2n!}{\pi}\lim_{\rad\downarrow0}
+ \frac{\psi_n(\e^u,\rad)}{\tan^n\rad},\qquad
+ D_n(t)=\int_{\R}\e^{\ii tu}g_n(u)\,\dd u .\label{profile}
+\end{align}
+The limit extracts the first possible angular power near the vertical axis. Establish the existence of the limit and determine the analytic continuation in $t$ needed for the spectral question.
+
+\newpage
+\section{The arithmetic dictionary}
+Every nonzero ideal $\aaa$ of $\OO$ has a generator $\mu$, unique up to multiplication by $1,-1,\ii$ or $-\ii$. Put
+\begin{equation}
+ \Nm\aaa=|\mu|^2,\qquad \ch(\aaa)=\e^{-\ii n\arg\mu},
+ \qquad s=1+\ii t,\qquad w=s/2.
+\end{equation}
+The harmonic condition makes $\ch$ independent of the generator. The two variables $s$ and $w$ reflect the distinction between weighting an element by $|\mu|^{-s}$ and an ideal by $(\Nm\aaa)^{-w}$.
+
+Denote by $\pi_f$ the cuspidal automorphic representation of $\GL_2(\A_K)$ attached to $f$, with $\A_K$ the ad\`ele ring of $K$. It records the eigenvalue at infinity and the Hecke data at the finite primes. Twist by the angular character through the determinant. The two twists and their finite $L$-functions, initially for $\re w$ sufficiently large, are
+\begin{equation}
+ \sigma_\pm=\pi_f\otimes\ch^{\pm1},\qquad
+ L_\pm(w)=\sum_{\aaa\ne0}c_{\aaa}\ch(\aaa)^{\pm1}(\Nm\aaa)^{-w}.
+\end{equation}
+The sum runs over integral ideals. In the same normalisation, the local Euler factor at $\PP$ is
+\begin{equation}
+ (1-c_{\PP}X_{\PP,\pm}+X_{\PP,\pm}^2)^{-1},
+ \qquad X_{\PP,\pm}=\ch(\PP)^{\pm1}(\Nm\PP)^{-w}.
+\end{equation}
+Define the odd element series and its completion by
+\begin{align}
+ L_n^-(s)&=\sum_{0\ne\mu\in\OO} b_\mu\,\e^{-\ii n\arg\mu}|\mu|^{-s},\\
+ \xi_n^-(s)&=\pi^{-s}\Gamma\left(\frac{s+n+\ii\eps}{2}\right)
+ \Gamma\left(\frac{s+n-\ii\eps}{2}\right)L_n^-(s).
+\end{align}
+
+\medskip
+{\small\renewcommand{\arraystretch}{1.38}
+\begin{tabular*}{\linewidth}{@{}p{.40\linewidth}@{\extracolsep{\fill}}p{.55\linewidth}@{}}
+\toprule
+\textbf{Physical datum} & \textbf{Mathematical representative}\\
+\midrule
+Gravitational frequency & $\eps$ in the eigenvalue $1+\eps^2$ of $A_\B$\\
+Dirichlet condition & Odd projection $P_-f$ on the quotient $X$\\
+Reflected Fourier mode & Gaussian conjugation $\mu\mapsto\bar\mu$\\
+Azimuthal dependence & The pair of characters $\ch$ and $\ch^{-1}$\\
+Real Mellin frequency & The line $\re w=1/2$ in the ideal variable\\
+\bottomrule
+\end{tabular*}\par}
+
+\subsection*{The first test}
+For $n=4$, derive the precise relation between $D_4(t)$ in \eqref{profile}, $\xi_4^-(1+\ii t)$ and the two ideal series. Account for the four units, the normalisation of the projection, the split prime $5=(2+\ii)(2-\ii)$ and the ramified prime above $2$. Which features of the calculation persist for all positive multiples of four?
+
+\newpage
+\section{The spectral problem}
+For each admissible $f$ and $n$, does there exist a self-adjoint operator $H$ with compact resolvent on a complex Hilbert space, together with an entire function $h_0$, such that
+\begin{equation}
+ \boxed{\displaystyle\quad D_n(t)=\e^{h_0(t)}\det\nolimits_{\rm reg}(H-tI)\quad} \label{det}
+\end{equation}
+as entire functions of $t$? Here a spectral determinant means an entire function whose zeros, with multiplicities, are precisely the discrete eigenvalues of $H$. Both $H$ and $h_0$ may depend on $f$ and $n$. The question concerns the complete zero set.
+
+\subsection*{A proposed use of the Langlands programme}
+Consider the automorphic inductions to $\GL_4(\A_\Q)$,
+\begin{equation}
+ \Pi_\pm=\AI_{K/\Q}(\pi_f\otimes\ch^{\pm1}).
+\end{equation}
+\prompt{I.} Determine whether the two induced representations are unitary, cuspidal and inequivalent. Examine the action of Gaussian conjugation on each twist and compare the local factors, including the factor at $2$.
+
+\prompt{II.} Compare the arithmetic data with the hypotheses of the \href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L127-L144}{Ramanujan--Selberg and induction declarations} in \texttt{constantterm/gln}. Specify which identifications with classical automorphic representations would be required to use them. In particular, examine temperedness at every finite place and distinguish isobaric induction from cuspidal induction.
+
+\prompt{III.} Determine whether the polynomial theorem of Booker and Thorne applies to the combination selected by the wall. Translate any resulting information about the zeros back to $t$, keeping track of the completion. Can the spectral question be decided with weaker arithmetic input?
+
+\subsection*{What would a Hamiltonian describe?}
+Independently of \eqref{det}, can one realise $D_n(t)=\langle a,\e^{\ii tQ}b\rangle$ for all real $t$, with $Q$ self-adjoint and $a,b$ of finite norm? What restrictions would this impose on the spectrum of $Q$? Compare the two proposals with evolution of the rescaled wave $\e^\tau\Psi$ on the positive-frequency branch in $\tau$. Which physical conclusions follow within the sharp-wall approximation?
+
+\subsection*{Reading}
+{\small
+\href{https://arxiv.org/abs/2507.08788}{De Clerck, Hartnoll and Yang, JHEP \textbf{11} (2025) 160}, Secs.~2.3, 4.2, 5.1 and 6, for the cosmological model and its transform. See also \href{https://arxiv.org/abs/hep-th/0212256}{Damour, Henneaux and Nicolai, \emph{Cosmological billiards}}.
+
+\href{https://arxiv.org/abs/2201.02900}{Liu and Qi, arXiv:2201.02900}, Secs.~3--4, for the Hecke conventions. \href{https://arxiv.org/abs/1306.6362}{Booker and Thorne, \emph{Zeros of $L$-functions outside the critical strip}}, Theorem~1.2 and Remarks~2--3, for the polynomial question.\par}
+\end{document}
+
