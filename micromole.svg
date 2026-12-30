@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 43 28" width="43" height="28">
+  <title>Micromole</title>
+  <g fill="#ffdb88">
+    <path d="M1 1h1.05v4.2h2.93V3.35h1.05V5.2h2.93V3.35h1.05V5.2h2.93V3.35h1.05V5.2h2.93V3.35h1.05V5.2h2.93V1h1.05v4.2h2.93V3.35h1.05V5.2h2.93V3.35h1.05V5.2h2.93V3.35h1.05V5.2h2.93V3.35h1.05V5.2h2.93V1h1.05v5.2H1Z"/>
+    <text font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17.8" font-weight="500" letter-spacing="-.35" x="1.35" y="22.5" textLength="39.6" lengthAdjust="spacingAndGlyphs">μmol</text>
+  </g>
+</svg>
