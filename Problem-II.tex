@@ -49,23 +49,30 @@
 Can a Hamiltonian describe the quantum\\
 dynamics of a cosmological singularity?\par}
 \medskip
-Let us prepare a standing wave in a cavity and move a small detector across a nodal surface. The response vanishes and then reappears with the opposite phase. We have kept the frequency fixed throughout. Had we wanted to measure the spectrum of the cavity, we might instead have varied the frequency of a source and looked for resonances. What could justify interpreting a zero of a wave amplitude as an energy level?
+Consider the four-dimensional Einstein--Maxwell--axion--dilaton model studied by De Clerck, Hartnoll and Yang. Near a spacelike singularity, the sharp-wall approximation leads to a billiard on a chamber $\B\subset\HH^3$. Write $(z,y)\in\C\times\R_{>0}$ for upper half-space coordinates and $A_\B$ for the positive Dirichlet Laplacian on $\B$. A Wheeler--DeWitt mode of frequency $\eps>0$ in logarithmic time $\tau$ has the form
+\[
+ \Psi(\tau,z,y)=\e^{-\tau}\e^{-\ii\eps\tau}\psi(z,y),
+ \qquad A_\B\psi=(1+\eps^2)\psi.
+\]
+Let us fix $\eps$. In what sense could the dependence of a \emph{single} eigenfunction $\psi$ on scale encode a second spectrum?
 
-A version of this question arises in quantum cosmology. Near a spacelike singularity the gravitational field at a spatial point can, under suitable assumptions, be described by a particle moving freely between reflecting walls in hyperbolic space. Quantisation gives a boundary value problem for the Wheeler--DeWitt wavefunction.
-
-In the four-dimensional Einstein--Maxwell--axion--dilaton model studied by De Clerck, Hartnoll and Yang, the reflections are related to the arithmetic of the Gaussian integers. One can resolve a single gravitational mode into angular harmonics and analyse its dependence on scale by a Mellin transform. Each harmonic then poses a spectral question of its own.
+To impose the Dirichlet condition, extend $\psi$ across each wall by odd reflection. On the resulting arithmetic quotient the reflection $(Rf)(z,y)=f(-\bar z,y)$ commutes with the Laplacian. For each prime ideal $\PP$ of the Gaussian integers $\Z[\ii]$, the corresponding Hecke operator $T_{\PP}$ satisfies
+\[
+ RT_{\PP}R^{-1}=T_{\bar{\PP}} ,
+\]
+where the bar denotes complex conjugation. Thus the odd projection $P_-=(I-R)/2$ preserves each Laplace eigenspace but need not preserve a given system of Hecke eigenvalues.
 
 \subsection*{The proposed identification}
-Fix the gravitational frequency $\eps$ and a positive angular harmonic $n$. Write $t$ for the Fourier variable conjugate to the logarithm of scale and $D_n(t)$ for the completed arithmetic factor extracted from the wave. We shall define it directly from the gravitational data in Sec.~\ref{sec:projection}.
+Choose a cuspidal eigenfunction $f$ of the Laplacian and all the Hecke operators such that $\psi=P_-f\ne0$. Resolve $\psi$ into azimuthal harmonics and take the Mellin transform in the scale $r$ on the covering space. For $n=4,8,\ldots$, let $D_n(t)$ denote the completed arithmetic factor of the $n$th harmonic, as defined in Sec.~\ref{sec:projection}. The variable $t$ is conjugate to $\log r$.
 
 \begin{quote}
 \large\color{ink}
 Can the zeros of $D_n(t)$, counted with multiplicity, be precisely the energy levels of one self-adjoint Hamiltonian in the variable $t$?
 \end{quote}
 
-The word \emph{one} matters. The physical boundary condition requires an odd combination of a wave and its reflection. A spectral interpretation for either wave separately would still leave us with the problem of describing the combination selected by the wall.
+Self-adjointness would require every zero of $D_n$ to be real. The waves $f$ and $Rf$ give rise to two completed automorphic $L$-functions, and the Dirichlet condition requires us to take their difference. Suppose that each function, considered separately, had only real zeros in $t$. Would it follow that the two functions could take the same nonzero value only for real $t$?
 
-The proposal concerns an auxiliary Hamiltonian. We must also ask how any such operator would be related to evolution in a gravitational clock. The first case to examine is $n=4$.
+The first case to examine is $n=4$. We must also ask how such an auxiliary Hamiltonian would be related to the generator of evolution in $\tau$.
 
 \vfill
 {\color{sea}\hrule height .55pt}

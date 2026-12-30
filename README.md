@@ -6,9 +6,9 @@
 
 **I will upload the solutions here later.**
 
-Suppose we hold the frequency of a standing wave fixed and move a detector through one of its nodes. What could justify interpreting the vanishing of the amplitude as a measurement of an energy level?
+In the four-dimensional Einstein–Maxwell–axion–dilaton cosmological billiard, the eigenvalue $1+ε^2$ of the positive Dirichlet Laplacian fixes the gravitational frequency $ε>0$. Can the scale dependence of a **single** Wheeler–DeWitt mode encode a second spectrum?
 
-The question has a precise counterpart in the four-dimensional Einstein–Maxwell–axion–dilaton cosmological billiard. Fix a Wheeler–DeWitt mode and resolve its dependence on angle and scale. The Dirichlet wall requires a particular odd combination of a wave and its reflection. Can the zeros of the resulting completed Mellin amplitude, counted with multiplicity, be precisely the eigenvalues of a single self-adjoint Hamiltonian?
+On the arithmetic quotient, reflection commutes with the Laplacian and exchanges the Hecke operators associated with conjugate Gaussian prime ideals. The Dirichlet projection therefore preserves each Laplace eigenspace but need not preserve a given system of Hecke eigenvalues. The question is whether the zeros of the completed Mellin amplitude of the projected mode, counted with multiplicity, can be precisely the eigenvalues of one self-adjoint Hamiltonian.
 
 ## Chapters
 
