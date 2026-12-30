@@ -1,0 +1,1014 @@
+% Self-contained source. Compile three times with pdfLaTeX (TeX Live 2026).
+% All references, drawings and macros are included. No shell escape or BibTeX.
+% REVTeX 4.2 replaces the kernel label command. Retain its modern hooks
+% so that hyperref and amsmath write the same destination data.
+\let\KernelLabel\label
+\documentclass[british,tightenlines,nofootinbib,11pt,a4paper,aps,prd,onecolumn,notitlepage,amsmath,amssymb]{revtex4-2}
+\makeatletter
+\IfFormatAtLeastTF{2023-06-01}{\let\label\KernelLabel\let\ltx@label\KernelLabel}{}
+\makeatother
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,babel,amsthm,booktabs,mathtools,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{24,58,84}
+\definecolor{sea}{RGB}{5,107,104}
+\definecolor{rust}{RGB}{154,61,28}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,bookmarksnumbered=true]{hyperref}
+
+\hypersetup{pdftitle={A second spectrum for a single Wheeler-DeWitt mode?},pdfauthor={Igor Mol},pdfsubject={Cosmological billiards, reciprocal scales and zeros of automorphic L-functions}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathfrak p}
+\newcommand{\aaa}{\mathfrak a}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\AI}{\operatorname{AI}}
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\rad}{\vartheta}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sg}{\varsigma}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ch}{\chi_n}
+\newcommand{\gr}{\mathcal G}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\allowdisplaybreaks[2]
+\raggedbottom
+\emergencystretch=1.6em
+\begin{document}
+\linespread{1.08}\selectfont
+
+\title{A second spectrum for a single Wheeler--DeWitt mode?}
+\author{Igor Mol}
+\noaffiliation
+\date{30 December 2026}
+
+\begin{abstract}
+Can the zeros of a spatial transform of one Wheeler--DeWitt mode be the energy levels of an auxiliary Hamiltonian? We consider the four-dimensional Einstein--Maxwell--axion--dilaton billiard near a spacelike singularity. A Dirichlet wall relates the amplitudes at reciprocal scales by a change of sign. Weighting the amplitude at scale $r$ by $r^\lambda$ with $\lambda>1$ prevents cancellation within any nonzero reciprocal pair. We ask whether the sum over all scales can nevertheless vanish. For every nonzero odd projection of a single full-level spherical Hecke--Maass cusp form and every allowed positive azimuthal harmonic, we find a countable dense set of such exponents in an interval immediately above one. For each of them the sum vanishes at some real Fourier frequency in $\log r$. These cancellations occur where the two automorphic $L$-functions isolated by De Clerck, Hartnoll and Yang converge absolutely and have the same nonzero value. The proof uses second and fourth moments at the primes and requires no Riemann hypothesis. It follows that the zeros of the entire Mellin amplitude cannot all be energy levels of a self-adjoint Hamiltonian. The amplitude itself is a matrix element of a unitary group. Any generator realising it on the real axis must have spectrum $\R$, whereas the generator of evolution in logarithmic gravitational time is positive.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:opening}
+
+Suppose that we have prepared a quantum system in an energy eigenstate. Let us allow it to evolve for a time and calculate the amplitude for finding it in its initial state. The probability is unity, however long we wait. Let us compare the phase of the amplitude with that of a reference of known frequency. If we repeat the experiment for different intervals of time and Fourier analyse the relative amplitude, we shall recover a single frequency difference. How much could we learn about the other energy levels of the system from this experiment?
+
+Consider now the wavefunction of the Universe in the neighbourhood of a spacelike singularity. We shall work with the four-dimensional Einstein--Maxwell--axion--dilaton model studied by De Clerck, Hartnoll and Yang \cite{dchy}. In the approximation in which the gravitational potentials become infinitely steep walls, the classical dynamics at a spatial point reduces to the motion of a particle in a region of three-dimensional hyperbolic space. We impose the Dirichlet condition, requiring the Wheeler--DeWitt wavefunction to vanish at the walls.
+
+A logarithmic radial coordinate in gravitational configuration space, which we denote by $\tau$, may be used as an internal clock. Write $\Psi$ for the Wheeler--DeWitt wavefunction and $\Phi=\e^\tau\Psi$ for the rescaled wave. On the positive-frequency branch, a mode of gravitational frequency $\varepsilon>0$, with spatial profile $\psi$, has the form
+\begin{equation}
+ \Phi(\tau)=\e^{-\ii \varepsilon\tau}\psi.
+ \label{intro:mode}
+\end{equation}
+We take the inner product of spatial profiles with the hyperbolic volume measure and use the convention that it is linear in its second argument. For a normalised mode, on removing the known phase of the reference, the return amplitude over an interval $\Delta\tau$ is
+\begin{equation}
+ \big\langle\Phi(\tau),\Phi(\tau+\Delta\tau)\big\rangle
+ =\e^{-\ii \varepsilon\Delta\tau}.
+ \label{intro:overlap}
+\end{equation}
+
+Let us keep this mode fixed. Could we recover an entire spectrum of an auxiliary quantum system from the dependence of $\psi$ on the gravitational configuration, without advancing the clock at all?
+
+\subsection{Reflection and scale}
+
+To describe the experiment, write the three spatial scale factors in a local frame as $\e^{-\beta_1},\e^{-\beta_2},\e^{-\beta_3}$, and denote the dilaton by $\phi$. One of the walls of the billiard occurs when the second and third scale factors coincide. Reflection in this wall interchanges $\beta_2$ and $\beta_3$.
+
+Introduce a positive, dimensionless scale $r$ and its logarithm $u$ by
+\begin{equation}
+ r^2=\frac{\beta_1+\beta_3}{\beta_1+\beta_2},
+ \qquad u=\log r.
+ \label{intro:scale}
+\end{equation}
+The wall is at $u=0$, and reflection takes $u$ into $-u$. The remaining two coordinates at fixed $\tau$ may be chosen to be $\beta_1$ and $\phi$, both of which are unchanged by this reflection.
+
+Let us extend the wavefunction across the wall with a change of sign. If we compare its amplitudes at reciprocal scales, keeping the remaining coordinates fixed, we find
+\begin{equation}
+ \psi(-u,\beta_1,\phi)=-\psi(u,\beta_1,\phi).
+ \label{intro:reflection}
+\end{equation}
+All the information required for this comparison is contained in the wavefunction inside the billiard. The reflected configurations supply no independent initial data.
+
+To separate angle and scale, introduce polar coordinates $\rho,\varphi$ in the transverse plane by
+\begin{equation}
+ \rho \e^{\ii \varphi}=\e^{-\tau}\big(\sqrt{2}\,\beta_1+\ii\phi\big).
+ \label{intro:transverse}
+\end{equation}
+We use the extension obtained by successive odd reflections across all the walls. Two of them enclose an angle of $\pi/4$ in this plane. Successive odd reflections in them imply invariance under a rotation through $\pi/2$. The first allowed positive azimuthal harmonic is consequently the fourth.
+
+Examine the wave near the axis $\rho=0$. In a smooth wave the harmonic of order $n>0$ cannot occur at a lower power than $\rho^n$, since a polynomial of degree $k$ in the two transverse coordinates contains only harmonics of order at most $k$. For $n=4,8,\ldots$, let $g_n(u)$ denote the coefficient of the first possible angular power, with the normalisation
+\begin{equation}
+ g_n(u)=\frac{2n!}{\pi}
+ \lim_{\rho\downarrow0}\frac{1}{\rho^n}
+ \int_0^{2\pi}\e^{\ii n\varphi}\psi(u,\rho,\varphi)\,\dd\varphi .
+ \label{intro:harmonic}
+\end{equation}
+The reflection law \eqref{intro:reflection} gives $g_n(-u)=-g_n(u)$.
+
+Let us add the contributions from all logarithmic scales, assigning equal weights to equal intervals of $u$. The answer vanishes, since the contributions from opposite sides of the wall cancel in pairs.
+
+What happens if we give greater weight to one side of the wall than to the other?
+
+\subsection{A test of the spectral interpretation}
+
+Let $\lambda$ be a real parameter specifying the weight $r^\lambda$ assigned to scale $r$, and let $t$ be the real frequency with which we resolve oscillations in $u$. Denote the resulting amplitude by $\mathcal A_n(t,\lambda)$. We have
+\begin{equation}
+ \begin{aligned}
+ \mathcal A_n(t,\lambda)
+ &=\int_{-\infty}^{\infty}\e^{\ii tu}\e^{\lambda u}g_n(u)\,\dd u\\
+ &=\int_0^\infty\left[\e^{(\lambda+\ii t)u}-\e^{-(\lambda+\ii t)u}\right]g_n(u)\,\dd u .
+ \end{aligned}
+ \label{intro:weighted}
+\end{equation}
+For $u>0$ with $g_n(u)\ne0$, the two contributions have absolute values $\e^{\lambda u}|g_n(u)|$ and $\e^{-\lambda u}|g_n(u)|$. They are unequal whenever $\lambda\ne0$. No choice of their relative phase can make them cancel.
+
+\emph{Can the sum over all scales nevertheless vanish?}
+
+De Clerck, Hartnoll and Yang showed that resolving the gravitational wavefunction into eigenfunctions of rotations and dilatations leads to certain automorphic $L$-functions. In a suitable half-plane the constituent functions are given by absolutely convergent products over the primes of the Gaussian integers, the complex numbers with integral real and imaginary parts. These are Euler products. The authors also discussed the possibility of associating an auxiliary quantum system with the nontrivial zeros of these functions. Such a system would be distinct from the gas of oscillators indexed by these primes which they constructed to represent the corresponding Euler products \cite[Secs.~4.2, 5 and 6]{dchy}.
+
+We shall ask a stronger question. Can the entire zero set of the amplitude required by the wall be an energy spectrum?
+
+Denote the unweighted amplitude by $D_n(t)=\mathcal A_n(t,0)$. We shall establish that, for the class of modes considered below, $g_n$ decreases faster than every exponential at both ends of the real axis. Consequently $D_n$ extends to an entire function of its frequency, and the weighted experiment gives
+\begin{equation}
+ \boxed{\displaystyle \mathcal A_n(t,\lambda)=D_n(t-\ii\lambda).}
+ \label{intro:shift}
+\end{equation}
+
+Suppose that the zeros of $D_n$, counted with multiplicity, were precisely the energy levels of a self-adjoint Hamiltonian with discrete spectrum. Since every energy level would be real, we should have
+\begin{equation}
+ \boxed{\displaystyle \mathcal A_n(t,\lambda)\ne0
+ \quad\text{for every real }t\text{ and every real }\lambda\ne0.}
+ \label{intro:prediction}
+\end{equation}
+Thus a proposal concerning the existence of an auxiliary Hamiltonian makes a definite prediction about the result of an experiment on a single gravitational mode. Both parameters in this experiment are real.
+
+This thought experiment presupposes knowledge of the complex gravitational wavefunction, including its relative phases. Whether an observer could measure the weighted amplitude by a procedure intrinsic to quantum gravity remains open.
+
+\subsection{The rôle of the Dirichlet condition}
+
+Identify points related by even products of wall reflections. The resulting quotient of hyperbolic space is described by matrices over the Gaussian integers. For this reason we shall refer to the Gaussian billiard.
+
+The symmetries of the reflected billiard admit a family of mutually commuting operators, called Hecke operators, each of which sums the values of a wavefunction at finitely many arithmetically related points. These operators commute with the Laplacian. Reflection in a wall preserves the Laplace eigenvalue but can interchange distinct Hecke eigenvalues.
+
+Choose a simultaneous eigenfunction $f$ of the Laplacian and the Hecke operators on this quotient. We take a scalar wave invariant under the full group of integral projective transformations and require its constant Fourier coefficient at the noncompact end to vanish. Such a wave is called a full-level spherical Hecke--Maass cusp form. Let $R$ denote the action of a wall reflection on the quotient. The gravitational mode we shall examine is the nonzero odd projection
+\begin{equation}
+ \psi=\frac12(f-Rf).
+ \label{intro:odd}
+\end{equation}
+
+As De Clerck, Hartnoll and Yang found in their Eq.~(5.11)~\cite{dchy}, the two terms in this expression give rise to two $L$-functions. The Dirichlet condition requires us to take their difference.
+
+Suppose, for the sake of argument, that the generalised Riemann hypothesis held for each of these functions separately. It would locate the nontrivial zeros of each function. What would it tell us about the points at which the two functions take the \emph{same nonzero value}?
+
+We shall prove that the prediction \eqref{intro:prediction} fails for every nonzero odd projection of a single such eigenform and every allowed positive angular harmonic. For every $\delta>0$, there are infinitely many distinct pairs of real numbers $t,\lambda$, with
+\begin{equation}
+ 1<\lambda<1+\delta,\qquad
+ \mathcal A_n(t,\lambda)=0.
+ \label{intro:zeros}
+\end{equation}
+The cancellations occur in a region where both Euler products converge absolutely and neither vanishes. In an interval immediately above one, the exponents $\lambda$ for which some real $t$ gives a cancellation form a countable dense set. We obtain this result by estimating the second and fourth moments of the coefficients at the primes. We shall need neither a conjectural bound on each prime coefficient nor a hypothesis about the zeros of either function.
+
+The same amplitude admits a different Hamiltonian interpretation. We shall construct a self-adjoint generator $Q$ and two vectors $a,b$ of finite norm for which
+\begin{equation}
+ D_n(t)=\langle a,\e^{\ii tQ}b\rangle\qquad(t\in\mathbb R).
+ \label{intro:matrix}
+\end{equation}
+Every self-adjoint generator realising this identity must have the entire real line as its spectrum. The Hamiltonian governing evolution in logarithmic gravitational time on the positive-frequency branch is bounded below. It cannot realise \eqref{intro:matrix}.
+
+The gravitational frequency has remained real and fixed throughout our experiment. The nonreal zeros of the transformed wave express a cancellation between contributions from different gravitational configurations. They imply no instability of the Wheeler--DeWitt mode.
+
+\section{Time evolution and reflection in a gravitational wall}\label{sec:geometry}
+
+What do we hold fixed when we compare the two sides of the wall? Both $r$ and the clock are functions of the gravitational configuration. We must be able to vary one without altering the other.
+
+\subsection{The radial clock}
+
+Let $g$ denote the spacetime metric of signature $(-,+,+,+)$ and $R_g$ its scalar curvature. In addition to the dilaton $\phi$ the matter fields comprise an axion $a$ and a Maxwell field with strength $F_{\mu\nu}$. Contract derivatives with $g^{\mu\nu}$ and absorb the gravitational coupling into the units. In the conventions of Ref.~\cite{dchy} the action is
+\begin{equation}
+ S=\int \sqrt{-g}\left[
+ R_g-(\partial\phi)^2-\tfrac12\e^{2\sqrt2\phi}(\partial a)^2
+ -\tfrac14\e^{\sqrt2\phi} F_{\mu\nu}F^{\mu\nu}
+ \right]\dd^4 x .
+ \label{eq:action}
+\end{equation}
+
+We adopt the Belinski--Khalatnikov--Lifshitz approximation and the subsequent limit of infinitely steep exponential potentials \cite{bkl,dh,dchy}. At a fixed spatial point the logarithmic scale factors and the dilaton then move freely between reflections. Write $p_j,p_\phi$ for their conjugate momenta. The free constraint and the walls for generic nonvanishing wall coefficients are \cite[Sec.~2.3]{dchy}
+\begin{align}
+ 0&=\sum_{j=1}^{3}p_j^2-\tfrac12\left(\sum_{j=1}^{3}p_j\right)^2+p_\phi^2 ,
+ \label{eq:constr}\\
+ 0&\leq\phi/\sqrt2\leq\beta_1\leq\beta_2\leq\beta_3 .
+ \label{eq:walls}
+\end{align}
+
+We take this reduction, the flat ordering of the kinetic term and the Dirichlet boundary condition as hypotheses. In particular we make no assertion about the size of spatial gradients in the full quantum theory.
+
+The inverse of the quadratic form in the momenta gives the metric on configuration space. On the timelike sheet with $\sum_j\beta_j>0$ define $\e^\tau$ to be the proper radial distance from the vertex. Thus
+\begin{align}
+ \dd\ell^2&=\sum_j\dd\beta_j^2-\Big(\sum_j\dd\beta_j\Big)^2+\dd\phi^2,\nonumber\\
+ \e^{2\tau}&=2(\beta_1+\beta_2)(\beta_1+\beta_3)-2\beta_1^2-\phi^2 .
+ \label{eq:clock}
+\end{align}
+At fixed $\tau,\beta_1,\phi$ the product of the two factors in parentheses is fixed. We can therefore vary their ratio, as in \eqref{intro:scale}, without advancing this clock. We do so on the reflected covering space, since $r\ge1$ in the chamber.
+
+Use the upper half-space model of hyperbolic three-space $\HH^3$, with complex horizontal coordinate $z=x_1+\ii x_2$ and height $y>0$. Put $r^2=|z|^2+y^2$ and $b=\e^\tau/(\sqrt2 y)$. The parametrisation
+\begin{equation}
+ (\beta_1,\beta_2,\beta_3,\phi)=b\,(x_1,1-x_1,r^2-x_1,\sqrt2 x_2)
+ \label{eq:change}
+\end{equation}
+gives $\beta_1+\beta_2=b$, $\beta_1+\beta_3=br^2$ and $\rho\e^{\ii\varphi}=z/y$. Interchanging the two factors of the product in \eqref{eq:clock} sends $(z,y)$ to $(z,y)/r^2$. This is reflection in the unit hemisphere. To check the metric it is convenient to write
+\begin{equation}
+ \dd\ell^2=2\dd\beta_1^2+\dd\phi^2
+ -2\dd(\beta_1+\beta_2)\,\dd(\beta_1+\beta_3).
+\end{equation}
+The last two factors are $\dd b$ and $\dd(br^2)$. With $\dd b/b=\dd\tau-\dd y/y$, substitution in the inequalities and in the line element gives the chamber $\B$ and the metric $h$ on a unit hyperboloid,
+\begin{align}
+ \B&=\{(z,y)\in\HH^3:0\leq x_2\leq x_1\leq\tfrac12,\quad |z|^2+y^2\geq1\},\label{eq:chamber}\\
+ \dd\ell^2&=\e^{2\tau}(-\dd\tau^2+h),\qquad
+ h=\frac{\dd x_1^2+\dd x_2^2+\dd y^2}{y^2}.
+ \label{eq:metric}
+\end{align}
+
+Let $\dd\mu=y^{-3}\dd x_1\dd x_2\dd y$ be the hyperbolic volume element. In $L^2(\B,\dd\mu)$ let $A_{\B}$ be the nonnegative Dirichlet Laplacian, defined by closing the energy form on smooth functions of compact support in the interior. Its differential expression is
+\begin{equation}
+ A_{\B}=-y^2(\partial_{x_1}^2+\partial_{x_2}^2+\partial_y^2)+y\partial_y .
+ \label{eq:lap}
+\end{equation}
+The volume density of the four-dimensional cone contains the factor $\e^{4\tau}$ and the inverse metric contains $\e^{-2\tau}$. Writing $I$ for the identity on the spatial Hilbert space, we obtain the Wheeler--DeWitt equation and its rescaling
+\begin{equation}
+ 0=\e^{-2\tau}(-\partial_\tau^2-2\partial_\tau-A_{\B})\Psi
+   =-\e^{-3\tau}(\partial_\tau^2+A_{\B}-I)\Phi .
+ \label{eq:wdw}
+\end{equation}
+
+The shift by one in \eqref{eq:wdw} matters. Positivity of the Laplacian alone would not suffice to make the gravitational frequencies real. Here the horizontal section at every height fits inside a fixed triangle with lowest Dirichlet eigenvalue $20\pi^2$. Since $y^2\ge1/2$, the horizontal energy alone gives $A_{\B}\ge10\pi^2 I$. As the height $y$ increases the same estimate becomes stronger, giving compact resolvent (Appendix~\ref{app:sector}). Let $\tau_0$ be the initial clock reading. On the positive-frequency branch the spectral theorem gives the Hamiltonian $H_\tau$ and the evolution
+\begin{equation}
+ H_\tau=(A_{\B}-I)^{1/2},\qquad
+ \Phi(\tau)=\e^{-\ii(\tau-\tau_0)H_\tau}\Phi(\tau_0).
+ \label{eq:time}
+\end{equation}
+The group acts on all of $L^2(\B,\dd\mu)$. The equation $\ii\partial_\tau\Phi=H_\tau\Phi$ holds strongly for initial data in the form domain of $A_{\B}$, the second-order equation for data in its operator domain. In particular $A_{\B}\psi=(1+\eps^2)\psi$ gives \eqref{intro:mode}. This choice of norm and of frequency branch specifies the reduced quantum theory. 
+
+\subsection{Reflection in the hemisphere and in a vertical plane}
+
+Why can we replace inversion in the hemisphere by reflection in a vertical plane when computing Fourier coefficients? To see why they agree, extend the wave with a change of sign across \emph{each} face. Any product of two reflections then preserves it.
+
+Let $K=\Q(\ii)$ and let $\OO=\Z[\ii]$ be its ring of integers. A matrix in $\GL_2(\OO)$ acts by its projective class on $\HH^3$. Write $\Gamma=\PGL_2(\OO)$ for the resulting group and $X=\Gamma\backslash\HH^3$ for the quotient. The determinant is one of the four units $\pm1,\pm\ii$. Multiplication of the matrix by a unit changes the determinant by a square. The two classes give the determinant-one subgroup $\PSL_2(\OO)$ and its coset represented by $z\mapsto\ii z$.
+
+The even products of wall reflections generate $\Gamma$ \cite{dchy,liu}. To see the operations involved, put $J(z,y)=(\bar z,y)$. Reflection in the diagonal of the horizontal triangle acts by $z\mapsto\ii\bar z$, and reflection in $x_1=1/2$ acts by $z\mapsto1-\bar z$. Together with $J$ they give the quarter-turn and, using its square, the unit translation. Reflection in the hemisphere acts by $(z,y)\mapsto(z,y)/r^2$. Composing this with $J$ and a half-turn gives the usual inversion $(z,y)\mapsto(-\bar z,y)/r^2$. Conversely these translations, the quarter-turn and inversion generate the orientation-preserving group by the Euclidean algorithm in $\OO$. The fundamental region is \eqref{eq:chamber} when $J$ is included.
+
+Write $\Delta_h$ for the Laplace--Beltrami operator with nonpositive sign. On $L^2(X)$ let $R$ be pullback by $(z,y)\mapsto(-\bar z,y)$. On $\Gamma$-invariant functions it agrees with pullback by $J$. The hemispherical reflection differs from $J$ by an element of $\Gamma$. As an isometry of $X$, the reflection preserves the domain of $-\Delta_h$. Thus the gravitational sector is the range of the orthogonal projection $P_-$ given by
+\begin{equation}
+ P_-=\tfrac12(I-R),\qquad R^2=I,\quad R^*=R,\quad [R,-\Delta_h]=0 .
+ \label{eq:odd}
+\end{equation}
+Oddness forces the horizontal average over a square period cell to vanish. The noncompact end at $y\to\infty$ is called a cusp. It is the only one up to $\Gamma$ since every ideal in the Euclidean ring $\OO$ has a single generator. Thus the extension lies in the cuspidal subspace, the subspace with zero constant Fourier term at the cusp. Restriction to the chamber reverses the construction, up to the factor $\sqrt2$ in the $L^2$ norm from the two reflected copies.
+
+\subsection{Hecke eigenvalues before and after reflection}
+
+A Hecke operator sums the values of a wave at a finite set of points related by arithmetic transformations on $X$. We choose the self-adjoint normalisation \cite{liu}. These operators commute with each other and with the Laplacian. For a nonzero prime ideal $\PP$ choose a generator $\varpi$, so that $\PP=(\varpi)$. Let $q_{\PP}=\Nm\PP=|\varpi|^2$ denote its norm, the number of residue classes. On a function $f$ the operator in our conventions is
+\begin{equation}
+ T_{\PP} f(z,y)=q_{\PP}^{-1/2}\left[
+ f(\varpi z,|\varpi|y)+
+ \sum_{b\bmod\varpi} f\left(\frac{z+b}{\varpi},\frac{y}{|\varpi|}\right)\right].
+ \label{eq:hecke}
+\end{equation}
+Replacing $b$ by $-\bar b$ permutes the corresponding residue classes for $\bar\PP$. Thus $RT_{\PP}R^{-1}=T_{\bar\PP}$. The two operators can differ even on the same Laplace eigenspace.
+
+Now choose $f$ to be a simultaneous eigenfunction in the cuspidal subspace, of Laplace eigenvalue $1+\eps^2$. Let $c_{\aaa}$ be the real Hecke eigenvalue at the nonzero ideal $\aaa$. Write $c_\mu=c_{(\mu)}$ for a nonzero Gaussian integer $\mu$. Denote the Fourier coefficients of $f$ by $h_\mu$. In the basis of decaying solutions given by the modified Bessel function $K_{\ii\eps}$ the expansion is \cite{liu}
+\begin{equation}
+ f(z,y)=\sum_{0\ne\mu\in\OO} h_\mu\,y K_{\ii\eps}(2\pi|\mu|y)
+ \exp\{2\pi\ii\re(\ii\mu z)\}.
+ \label{eq:fourier}
+\end{equation}
+The phase makes $R$ interchange $\mu$ and $\bar\mu$. The translation sum in \eqref{eq:hecke} retains just the frequencies divisible by $\varpi$, contributing $q_{\PP}$ copies. The height and Hecke normalisations each supply a factor $1/|\varpi|$. In the dilation term the height factor $|\varpi|$ cancels the Hecke normalisation. Equating the coefficients of $T_{\PP}f$ and $c_{\PP}f$ gives
+\begin{equation}
+ h_{\varpi\mu}+\mathbf{1}_{\varpi\mid\mu}h_{\mu/\varpi}=c_{\PP}h_\mu ,
+ \label{eq:rawrec}
+\end{equation}
+where the second term is omitted unless $\varpi\mid\mu$. Rotation through a quarter-turn identifies coefficients at associate elements. If $h_1=0$, induction on the number of prime factors in \eqref{eq:rawrec} would give $h_\mu=0$ for every $\mu$. We may therefore normalise $h_1=1$. The Hecke relations for the eigenvalues \cite{liu} and the same induction give
+\begin{equation}
+ h_\mu=c_\mu,\qquad
+ c_{\varpi\mu}+\mathbf{1}_{\varpi\mid\mu}c_{\mu/\varpi}=c_{\PP}c_\mu .
+ \label{eq:rec}
+\end{equation}
+In particular the coefficients are multiplicative on coprime ideals.
+
+Write $b_\mu$ for the coefficients of the gravitational wave in the same basis. We obtain
+\begin{align}
+ \psi=P_-f,\qquad b_\mu&=\tfrac12(c_\mu-c_{\bar\mu}),\label{eq:coeff}\\
+ (T_{\PP}-c_{\PP}I)P_-f&=\tfrac12(c_{\PP}-c_{\bar\PP})Rf .\label{eq:defect}
+\end{align}
+The coefficient $b_1$ vanishes. Hence a nonzero wave of this parity cannot be a simultaneous eigenfunction of all the Hecke operators. Nevertheless, projected modes of the form \eqref{eq:coeff} span every gravitational eigenspace, as we show in Appendix~\ref{app:sector}.
+
+We shall keep \emph{one} such projection with $P_-f\ne0$. To return to the unit vector of \eqref{intro:overlap}, divide the wave and all its linear transforms by $\|P_-f\|_{L^2(\B)}$. The zeros are unchanged. A sum of different projected modes in a degenerate eigenspace requires a separate argument.
+
+\section{The Mellin amplitude of a Dirichlet mode}\label{sec:extract}
+
+Suppose we find a zero at one polar angle. How are we to know whether we have merely chosen an angular node of the wave? This is why we extract the leading coefficient in \eqref{intro:harmonic}.
+
+\subsection{A zero common to all polar angles}
+
+Denote the polar angle from the vertical by $\rad$. In the coordinates of the experiment,
+\begin{equation}
+ z=\e^u\sin\rad\,\e^{\ii\varphi},\qquad
+ y=\e^u\cos\rad,\qquad \rho=\tan\rad,\qquad 0\leq\rad<\pi/2 .
+\end{equation}
+The Fourier transform in $u=\log r$ is a Mellin transform in $r$, since $\dd u=\dd r/r$. Fix $n=4,8,\ldots$ and allow the Mellin frequency to take complex values $\zeta=t-\ii\lambda$. Define the azimuthal coefficient $\psi_n$ and its transform $M_n$ by
+\begin{align}
+ \psi_n(r,\rad)&=\int_0^{2\pi}\e^{\ii n\varphi}\psi(z,y)\,\dd\varphi,
+ \label{eq:ang}\\
+ M_n(\zeta,\rad)&=\int_{\R}\e^{\ii\zeta u}\psi_n(\e^u,\rad)\,\dd u .
+ \label{eq:mell}
+\end{align}
+Oddness under $J$, which takes $\varphi$ to $-\varphi$, suppresses the constant harmonic and determines the negative harmonics from the positive ones. Reflection in the hemisphere gives $\psi_n(\e^{-u},\rad)=-\psi_n(\e^u,\rad)$.
+
+\begin{prop}\label{prop:profile}
+In the Hecke normalisation $h_1=1$ of \eqref{eq:rec}, $g_n$ is odd, purely imaginary and real analytic in $u$. It decreases faster than every exponential as $|u|\to\infty$. Its Fourier transform $D_n$ is entire, odd and real on the real axis. At each complex frequency $\zeta$,
+\begin{equation}
+ D_n(\zeta)=0
+ \quad\Longleftrightarrow\quad
+ M_n(\zeta,\rad)=0\quad\text{for all }0<\rad<\pi/2 .
+ \label{eq:common}
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Write $J_n$ for the Bessel function of the first kind. Shifting $\varphi$ by $\arg\mu$ in the angular integral of a plane wave in \eqref{eq:fourier} gives
+\begin{equation}
+ \int_0^{2\pi}\!\e^{\ii n\varphi}\e^{2\pi\ii\re(\ii\mu z)}\dd\varphi
+ =2\pi\e^{-\ii n\arg\mu}J_n(2\pi|\mu|r\sin\rad).
+\end{equation}
+Since $J_n(v)\sim(v/2)^n/n!$ as $v\to0$, the first possible power gives
+\begin{equation}
+ g_n(\log r)=4\pi^n r^{n+1}\sum_{\mu\ne0} b_\mu\,|\mu|^n
+ \e^{-\ii n\arg\mu} K_{\ii\eps}(2\pi|\mu|r).
+ \label{eq:g}
+\end{equation}
+
+Pair $\mu$ with $\bar\mu$ to see that this expression is purely imaginary. The modified Bessel function decays exponentially in $r$ at the cusp. The wall therefore gives the same decay in $1/r$ at the other end. Appendix~\ref{app:angle} justifies the limit, analytic dependence on $r>0$ and the integrations and differentiations below. In particular,
+\begin{equation}
+ D_n(\zeta)=\int_\R \e^{\ii\zeta u}g_n(u)\,\dd u
+ =\frac{2n!}{\pi}\lim_{\rad\downarrow0}
+ \frac{M_n(\zeta,\rad)}{\tan^n\rad}.
+ \label{eq:profile}
+\end{equation}
+This proves the assertions about parity, reality and analyticity.
+
+The inference from the axis to every polar angle at fixed $n$ uses the field equation. In these coordinates
+\begin{equation}
+ h=\frac{\dd u^2+\dd\rad^2+\sin^2\rad\,\dd\varphi^2}{\cos^2\rad}.
+\end{equation}
+The coefficient of the polar derivative in the divergence formula for the Laplacian involves $\partial_\rad\log(\tan\rad)=\cot\rad+\tan\rad$. Transforming the eigenvalue equation, with primes denoting polar derivatives and $M=M_n(\zeta,\rad)$, gives
+\begin{equation}
+ M''+(\cot\rad+\tan\rad)M'
+ +\left(\frac{1+\eps^2}{\cos^2\rad}-\frac{n^2}{\sin^2\rad}-\zeta^2\right)M=0 .
+ \label{eq:polar}
+\end{equation}
+The leading powers $\rad^\alpha$ at the regular singular point $\rad=0$ are determined by $\alpha^2-n^2=0$. The Frobenius solution $U$ for the larger root can be normalised by $U(\rad)\sim\rad^n$. A second solution $V$ is obtained locally by reduction of order. Choosing a sufficiently small positive $\rad_*$ gives
+\begin{equation}
+ V(\rad)=U(\rad)\int_{\rad_*}^{\rad}
+ \frac{\dd v}{\tan v\,U(v)^2}
+ \sim -\frac{\rad^{-n}}{2n}.
+\end{equation} The singular solution is excluded by \eqref{eq:profile}. The coefficient of $U$ is precisely $\pi D_n(\zeta)/(2n!)$. If it vanishes, uniqueness at any interior point gives $M=0$ throughout the interval.
+\end{proof}
+
+Thus a common zero survives integration against any finite measure in polar angle supported in $[0,\rad_0]$ with $\rad_0<\pi/2$, provided that we keep the azimuthal harmonic fixed and the angular weighting independent of $u$.
+
+\subsection{The two Euler products of an angular harmonic}
+
+We now calculate which arithmetic data the experiment selects. Put $s=1+\ii\zeta$. The factor of $r$ from $y=r\cos\rad$ in \eqref{eq:fourier} accounts for the one in this definition. Inserting \eqref{eq:g} into \eqref{eq:profile} gives the power $r^{s+n}$ against $\dd r/r$. For $\re s$ sufficiently large,
+\begin{equation}
+ \int_0^\infty r^{s+n}K_{\ii\eps}(2\pi|\mu|r)\frac{\dd r}{r}
+ =\frac{\Gamma((s+n+\ii\eps)/2)\Gamma((s+n-\ii\eps)/2)}
+ {4(\pi|\mu|)^{s+n}} .
+ \label{eq:mK}
+\end{equation}
+To obtain the formula, set $\nu=\ii\eps$ and use $K_\nu(x)=\tfrac12\int_0^\infty v^{\nu}\exp[-x(v+v^{-1})/2]\,\dd v/v$. Integrating first in $r$ gives a gamma integral and the substitution $v^2=x'$ gives a beta integral. Using $|K_{\ii\eps}|\le K_0$ and the same integral at order zero, the absolute integrals sum to at most a constant times $\sum_{\mu\ne0}|b_\mu||\mu|^{-\re s}$, finite for $\re s$ large by Appendix~\ref{app:angle}.
+
+Define the element sum $L_n^-$ and its completion $\xi_n^-$ by
+\begin{align}
+ L_n^-(s)&=\sum_{\mu\ne0} b_\mu\e^{-\ii n\arg\mu}|\mu|^{-s},\label{eq:Lminus}\\
+ \xi_n^-(s)&=\pi^{-s}\Gamma\left(\frac{s+n+\ii\eps}{2}\right)
+ \Gamma\left(\frac{s+n-\ii\eps}{2}\right)L_n^-(s).
+ \label{eq:xi}
+\end{align}
+Substitution of \eqref{eq:mK} into \eqref{eq:g} and \eqref{eq:profile} gives $D_n(\zeta)=\xi_n^-(1+\ii\zeta)$. This identity continues the completed sum to the entire plane. It requires no convergence of the original series on the line $\re s=1$.
+
+Since $4$ divides $n$, the angular factor is unchanged under the quarter-turns relating the four generators of a nonzero integral ideal. It therefore defines a multiplicative character $\ch$ on ideals,
+\begin{equation}
+ \ch((\mu))=\e^{-\ii n\arg\mu},\qquad \ch(\bar\aaa)=\ch(\aaa)^{-1}.
+ \label{eq:char}
+\end{equation}
+
+This character has infinite order. For example, if a positive power of $\ch((2+\ii))$ were one, $(2+\ii)/(2-\ii)$ would be a root of unity in $K$ and hence a Gaussian unit. But $2+\ii$ and $2-\ii$ generate different ideals.
+
+Let $\Nm\aaa$ denote the ideal norm. As $\Nm((\mu))=|\mu|^2$, the variable conjugate to $\log\Nm\aaa$ is $w=s/2$. For a prime ideal $\PP$ write $X_{\PP,\pm}=\ch(\PP)^{\pm1}q_{\PP}^{-w}$. For a formal variable $Z$, the recurrence \eqref{eq:rec} gives
+\begin{equation}
+ (1-c_{\PP}Z+Z^2)\sum_{k\ge0}c_{\PP^k}Z^k=1.
+\end{equation}
+We use $L_\pm$ for the functions formed from the finite primes alone, omitting the gamma factors at infinity. Multiplicativity gives
+\begin{equation}
+ L_\pm(w)=\sum_{\aaa\ne0}c_{\aaa}\ch(\aaa)^{\pm1}(\Nm\aaa)^{-w}
+ =\prod_{\PP}\big(1-c_{\PP}X_{\PP,\pm}+X_{\PP,\pm}^2\big)^{-1},
+ \label{eq:euler}
+\end{equation}
+where the sum runs over integral ideals. Convergence for $\re w>1$ is proved in Sec.~\ref{sec:primes}.
+
+Put $F=L_+-L_-$. In the reflected term of \eqref{eq:coeff} replace $\mu$ by $\bar\mu$. Each ideal has four generators and the projection divides by two. Thus $L_n^-(s)=2F(s/2)$. We retain the half-difference in Eq.~(5.11) of Ref.~\cite{dchy}. In the present phase convention the half-difference of conjugate element sums at real $s>2$ is $\ii$ times the imaginary part of the first. In the variables of our experiment the result is
+\begin{equation}
+ \boxed{\displaystyle
+ \mathcal A_n(t,\lambda)
+ =2\pi^{-2w}\prod_{\pm}\Gamma\left(w+\frac{n\pm\ii\eps}{2}\right)F(w),
+ \qquad w=\frac{1+\lambda+\ii t}{2}.}
+ \label{eq:bridge}
+\end{equation}
+Where the gamma factors have poles the right-hand side is understood by continuation. All factors preceding $F$ are finite and nonzero for $\lambda>1$.
+
+\subsection{A prime which distinguishes the two waves}
+
+Could the entire harmonic vanish? If $c_{\PP}=c_{\bar\PP}$ for every prime, multiplicativity and \eqref{eq:rec} would imply $b_\mu=0$ for every $\mu$. Since $P_-f\ne0$, at least one prime distinguishes $f$ from $Rf$. It lies over a rational prime $p$ which splits into two distinct conjugate ideals $(p)=\PP\bar\PP$ of norm $p$. Adding their contributions, the coefficient of $p^{-w}$ in $F$ is
+\begin{equation}
+ d_{\PP}=(c_{\PP}-c_{\bar\PP})\big(\ch(\PP)-\ch(\PP)^{-1}\big).
+ \label{eq:d}
+\end{equation}
+Write $\PP=(\varpi)$. Equality of the two angular phases would imply $(\varpi/\bar\varpi)^n=1$. This would make the ratio a Gaussian unit and the ideals equal. Hence $d_{\PP}\ne0$. Uniqueness of an absolutely convergent Dirichlet series gives $F\not\equiv0$, and hence $D_n\not\equiv0$.
+
+For the first allowed positive harmonic, take $n=4$ and $5=(2+\ii)(2-\ii)$. The angular factor at $(2+\ii)$ is $(2-\ii)^4/25=(-7-24\ii)/25$. Hence the coefficient of $5^{-w}$ in the difference is $-48\ii(c_{2+\ii}-c_{2-\ii})/25$. The wall tests the difference between the two Hecke eigenvalues. This particular prime need not distinguish them.
+
+There is a constraint on the way we may vary these phases. Changing $t$ rotates the two terms of norm $p$ by the \emph{same} amount. One such prime suffices to show that the harmonic is present. To make the sum vanish we shall need an estimate for the combined contribution of many primes.
+
+\section{Cancellation at unequal weights}\label{sec:mainproof}
+
+Let $H$ be a self-adjoint operator with compact resolvent, so its spectrum consists of isolated real eigenvalues of finite multiplicity with no finite accumulation point. By a spectral determinant we mean here an entire function with precisely its eigenvalues as zeros, counted with multiplicity. Whenever the regularised determinant exists with this property, we may even allow an arbitrary entire function $h_0$ in the proposed identification
+\begin{equation}
+ D_n(\zeta)=\e^{h_0(\zeta)}\det\nolimits_{\rm reg}(H-\zeta I).
+ \label{eq:hyp}
+\end{equation}
+The operator may depend on the mode and on $n$. Agreement on an open interval of real frequencies would imply agreement everywhere.
+
+\begin{theorem}\label{thm:main}
+Let $f$ be a full-level spherical Hecke--Maass cusp eigenform on $\PGL_2(\Z[\ii])\backslash\HH^3$ with $P_-f\ne0$. Fix $n\in4\Z$, $n>0$. For every $\delta>0$ there exists $\kappa>0$ such that, for all sufficiently large $T$, there are at least $\kappa T$ distinct real pairs $(t,\lambda)$ satisfying
+\begin{equation}
+ 0<t<T,\qquad 1<\lambda<1+\delta,\qquad
+ \mathcal A_n(t,\lambda)=0.
+ \label{eq:strip}
+\end{equation}
+At each such pair the two Euler products in \eqref{eq:euler} converge absolutely to the same nonzero value. The transformed harmonic vanishes at every polar angle. No self-adjoint $H$ can satisfy \eqref{eq:hyp}.
+\end{theorem}
+
+One nonreal zero of $D_n$ would suffice. The point of the count is that the cancellations recur however closely we confine the weights to the right of $\lambda=1$. Figure~\ref{fig:strip} shows why this particular value occurs.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\begin{scope}
+ \node[ink] at (2.55,3.15) {Weights and frequencies};
+ \fill[sea!16] (0,1.47) rectangle (5.15,2.17);
+ \draw[dashed,sea] (0,1.47)--(5.15,1.47) (0,2.17)--(5.15,2.17);
+ \draw[->,ink] (0,-.35)--(0,2.8) node[left] {$\lambda$};
+ \draw[->,rust,thick] (-.27,0)--(5.4,0) node[right] {$t$};
+ \node[left,sea] at(0,1.47){$1$};
+ \node[left,sea] at(0,2.17){$1+\delta$};
+ \node[below left]at(0,0){$0$};
+ \node[sea] at(2.6,1.82){$1<\lambda<1+\delta$};
+ \node[rust] at(2.62,.34){equal weights};
+\end{scope}
+\draw[->,ink,thick](5.7,1.22)--(8.1,1.22) node[midway,above=6pt,font=\small]{$w=\dfrac{1+\lambda+\ii t}{2}$};
+\begin{scope}[xshift=8.75cm]
+ \node[ink] at(2.13,3.15) {Argument of the Euler products};
+ \fill[sea!16] (2.55,0) rectangle (3.54,2.64);
+ \draw[->,ink] (-.3,0)--(4.8,0) node[below] {$\re w$};
+ \draw[->,ink] (0,-.35)--(0,2.8) node[left] {$\im w$};
+ \draw[dashed,sea] (2.55,0)--(2.55,2.64) (3.54,0)--(3.54,2.64);
+ \draw[rust,thick](1.275,0)--(1.275,2.64);
+ \node[below left]at(0,0){$0$};
+ \node[below,rust] at(1.275,0){$\tfrac12$};
+ \node[below,sea] at(2.55,0){$1$};
+ \node[below right,sea] at(3.32,0){$1+\tfrac{\delta}{2}$};
+\end{scope}
+\end{tikzpicture}
+\caption{\label{fig:strip}The horizontal line $\lambda=0$ on the left maps to the vertical line $\re w=1/2$ on the right. The threshold $\lambda=1$ maps to $\re w=1$. The shaded regions represent the same range of parameters, in which both Euler products are nonzero. The theorem counts coincidences within these regions.}
+\end{figure}
+
+First put $w=\sigma$ real with $\sigma>1$. By the reality of the Hecke eigenvalues and the convergence proved below, $L_-(\sigma)=\overline{L_+(\sigma)}$. Their ratio already has modulus one. Our task is to arrange its phase. Temporarily give each rational prime an independent sign. We shall show that, with a suitable choice of these signs, the accumulated phase passes through arbitrarily large multiples of $2\pi$ as $\sigma$ decreases to one. The single variable $t$ can then imitate any finite number of these signs sufficiently well to preserve a zero.
+
+This use of vertical translations belongs to the theory of zeros of combinations of Euler products \cite{bt,righetti}. Booker and Thorne treat polynomials in automorphic $L$-functions over $\Q$ under a bound on the parameters of each local Euler factor, the finite-place Ramanujan conjecture. Righetti's Theorem~3 assumes, among other conditions, bounded prime coefficients. In the present problem conjugation permits a direct argument over $K$. Why do we need estimates at the primes? The first powers in the logarithm will supply the phase. After aligning them we need their absolute sum to grow without bound, while the higher powers contribute only a bounded error.
+
+\subsection{The second moment of the reflected coefficients}\label{sec:primes}
+
+How can we compare $f$ and $Rf$ at many primes at once? The finite places of $K$ correspond to its prime ideals. At each we complete $K$ in the associated prime-adic norm. The remaining completion is $\C$. The ring of adèles $\A_K$ consists of tuples in these completions which are integral at all but finitely many finite places. Write $\pi_f$ for the cuspidal representation of $\GL_2(\A_K)$ associated to $f$. The representation records the mode at infinity and its Hecke eigenvalues at the finite places. Its central character, the character by which scalar matrices act, is trivial. Full level gives an invariant vector under the integral group at every finite place. Appendix~\ref{app:constants} specifies the correspondence.
+
+Let $c$ denote complex conjugation on $K$ and let $\pi_f^c$ be obtained by conjugating the places. The character \eqref{eq:char} extends to a unitary character on invertible adèles, trivial on $K^\times$, by the choice at infinity in Appendix~\ref{app:constants}. Twisting a representation by a character means multiplying its action by that character of the determinant. Write $\sigma_\pm=\pi_f\otimes\ch^{\pm1}$ for the two twists giving \eqref{eq:euler}. Consider the following four unitary cuspidal representations,
+\begin{equation}
+ \rho_1=\pi_f\otimes\ch,\quad
+ \rho_2=\pi_f\otimes\ch^{-1},\quad
+ \rho_3=\pi_f^c\otimes\ch,\quad
+ \rho_4=\pi_f^c\otimes\ch^{-1}.
+ \label{eq:four}
+\end{equation}
+They are pairwise inequivalent. For equal twists, equivalence after untwisting would identify $\pi_f$ and $\pi_f^c$. Their Hecke eigenvalues differ at the split prime in \eqref{eq:d}. For opposite twists, the central characters are $\ch^2$ and $\ch^{-2}$, which differ because the angular character has infinite order.
+
+At each prime ideal $\PP$ the two local parameters of $\pi_f$ are the numbers $\alpha_{\PP,j}$, $j=1,2$, defined by factoring
+\begin{equation}
+ 1-c_{\PP}Z+Z^2=(1-\alpha_{\PP,1}Z)(1-\alpha_{\PP,2}Z).
+\end{equation}
+For $\rho=\pi_f$ and for each of the four representations in \eqref{eq:four} let $A_{\rho,\PP}$ be the diagonal matrix of its two local parameters. Twisting multiplies both parameters by the local character. With $d_{\PP}$ defined by \eqref{eq:d} at every prime, it follows that
+\begin{equation}
+ d_{\PP}=\Tr A_{\rho_1,\PP}-\Tr A_{\rho_2,\PP}
+       -\Tr A_{\rho_3,\PP}+\Tr A_{\rho_4,\PP}.
+ \label{eq:traces}
+\end{equation}
+For real $\sigma>1$ put $L_\sigma=\log(1/(\sigma-1))$. For $j=1,2,4$ denote the absolute moments by
+\begin{equation}
+ S_j(\sigma)=\sum_{\PP}|d_{\PP}|^j q_{\PP}^{-\sigma}.
+\end{equation}
+
+\begin{lemma}\label{lem:mom}
+As $\sigma\downarrow1$, $S_2(\sigma)=4L_\sigma+O(1)$. The Dirichlet series and Euler logarithms of $L_\pm(w)$ converge absolutely for $\re w>1$, uniformly on each closed half-plane $\re w\ge1+\eta$ with $\eta>0$.
+\end{lemma}
+\begin{proof}
+The full Ramanujan bound at these primes would give $|\alpha_{\PP,j}|=1$. The estimate of Blomer and Brumley \cite[Theorem~1]{bb} gives $|\alpha_{\PP,j}|\le q_{\PP}^\theta$ with $\theta=7/64$. It applies equally to the conjugate form and to unitary twists. Any fixed exponent $\theta<1/4$ would suffice.
+
+We use $\ll$ for an inequality up to a constant independent of $\sigma$ near one, and $\gg$ for the reverse inequality. Write $\widetilde\rho$ for the dual (contragredient) of $\rho$. The Rankin--Selberg product $L(w,\rho_j\times\widetilde\rho_k)$ converges absolutely for $\re w>1$. At one it has a simple pole if $j=k$ and is regular and nonzero otherwise, by pairwise inequivalence \cite{rs,walji}. We omit archimedean factors. Unitarity identifies the two dual parameters with the complex conjugates as a multiset. For the branch of the logarithm fixed by the Euler series at $+\infty$ we have
+\begin{equation}
+ \log L(\sigma,\rho_j\times\widetilde\rho_k)
+ =\sum_{\PP}\sum_{m\ge1}
+ \frac{\Tr(A_{\rho_j,\PP}^m)\,\overline{\Tr(A_{\rho_k,\PP}^m)}}
+ {m q_{\PP}^{m\sigma}} .
+ \label{eq:rs}
+\end{equation}
+The terms with $m\ge2$ are bounded in absolute sum, uniformly down to one, by
+\begin{equation}
+ 4\sum_{\PP}\sum_{m\ge2}q_{\PP}^{-m(1-2\theta)}
+ \ll\sum_{\PP}q_{\PP}^{-2+4\theta}<\infty .
+\end{equation}
+The last inequality uses $\theta<1/4$. The real part of the logarithm is the logarithm of the absolute value. The simple pole for $j=k$ therefore gives $L_\sigma+O(1)$ for the real part of the prime sum, whereas the nonvanishing regular value for $j\ne k$ gives $O(1)$. In the expansion of $|d_{\PP}|^2$ each of the four diagonal terms contributes $L_\sigma+O(1)$ after summation. The paired off-diagonal terms contribute $O(1)$.
+
+For each fixed $\sigma>1$, Cauchy--Schwarz gives
+\begin{equation}
+ \sum_{\PP}\frac{|c_{\PP}|}{q_{\PP}^{\sigma}}\le
+ \left(\sum_{\PP}\frac{|c_{\PP}|^2}{q_{\PP}^{\sigma}}\right)^{1/2}
+ \left(\sum_{\PP}q_{\PP}^{-\sigma}\right)^{1/2}<\infty
+ \label{eq:abs}
+\end{equation}
+by the diagonal pair product. In the logarithms of \eqref{eq:euler} the higher powers are bounded by $2\sum_{\PP,m\ge2}q_{\PP}^{-m(1-\theta)}<\infty$. The local series themselves have $|c_{\PP^m}|\le(m+1)q_{\PP}^{m\theta}$, so absolute Dirichlet convergence follows as well. The same bounds hold for all additional prime phases of modulus one, uniformly on any half-plane $\re w\ge1+\eta$ with $\eta>0$. In particular the finite $L$-functions are exponentials of convergent logarithms there.
+\end{proof}
+
+\subsection{From the second moment to an absolute sum}\label{sec:moment}
+
+Could a few large coefficients account for the entire second moment? A Ramanujan bound would settle the question at once.
+
+To state precisely what is needed from the Lean formalisation project \texttt{gln} \cite{gln}, let $C_{\PP}$ be the eigenvalue of the sum in square brackets in \eqref{eq:hecke}, before division by $\sqrt{q_{\PP}}$. Appendix~\ref{app:adelic} compares this sum with the adelic Hecke operator in that project. Subject to the comparison with the formal definitions, its rank-two Hecke bound gives
+\begin{equation}
+ |C_{\PP}|\le 2\sqrt{q_{\PP}}
+ \quad\Longrightarrow\quad
+ |c_{\PP}|\le 2
+ \quad\Longrightarrow\quad
+ |d_{\PP}|\le8
+ \quad\Longrightarrow\quad
+ S_1\ge S_2/8 .
+ \label{eq:gln}
+\end{equation}
+The eigenfunction in this application is $f$. Applying a Hecke eigenvalue bound to $P_-f$ would have overlooked \eqref{eq:defect}.
+
+We can dispense with the comparison, and with the pointwise Ramanujan bound, by estimating one further moment.
+
+\begin{lemma}\label{lem:four}
+As $\sigma\downarrow1$, $S_4(\sigma)\ll L_\sigma$ and $S_1(\sigma)\gg L_\sigma$. The constants may depend on $f$ and $n$.
+\end{lemma}
+\begin{proof}
+For the fourth moment use the Euler product over the finite places for the four entries $\pi_f,\widetilde\pi_f,\pi_f,\widetilde\pi_f$. Its unramified local matrix is their tensor product. Its logarithm for real $\sigma>1$ is
+\begin{equation}
+ \sum_{\PP}\sum_{m\ge1}
+ \frac{|\Tr(A_{\pi_f,\PP}^m)|^4}{m q_{\PP}^{m\sigma}} .
+ \label{eq:fourmoment}
+\end{equation}
+Ramakrishnan's Theorem~4.2.1 \cite{ram} supplies convergence in this half-plane and meromorphic continuation at one. All finite factors here are unramified. To justify taking logarithms, start with finitely many primes. Each local expansion converges since the tensor parameters have modulus at most $q_{\PP}^{4\theta}$ and $4\theta<1$. The trace of a tensor product is the product of the traces. Thus each term in \eqref{eq:fourmoment} is nonnegative. The partial products are therefore nondecreasing and at least one. Taking their limit justifies \eqref{eq:fourmoment}. Meromorphicity gives an upper bound $C(\sigma-1)^{-k}$ near one for some integer $k\ge0$. Taking logarithms gives $O(L_\sigma)$. Keeping just $m=1$ bounds $\sum_{\PP}|c_{\PP}|^4q_{\PP}^{-\sigma}$. Gaussian conjugation preserves the norm, so $|d_{\PP}|\le2(|c_{\PP}|+|c_{\bar\PP}|)$ gives $S_4(\sigma)\ll L_\sigma$ by $(x+y)^4\le8(x^4+y^4)$ for $x,y\ge0$.
+
+Apply H\"older's inequality with exponents $3/2$ and $3$ to $|d_{\PP}|^{2/3}|d_{\PP}|^{4/3}$ with weights $q_{\PP}^{-\sigma}$. This gives
+\begin{equation}
+ S_2\le S_1^{2/3} S_4^{1/3},\qquad
+ S_1\ge S_2^{3/2}S_4^{-1/2}.
+ \label{eq:holder}
+\end{equation}
+Substituting the second moment from Lemma~\ref{lem:mom} and the upper bound on $S_4$ gives $S_1\gg L_\sigma$.
+\end{proof}
+
+\subsection{Aligning the contributions of rational primes}
+
+Under $w\mapsto w+\ii v$ with $v$ real, both local variables above a split rational prime $p$ acquire the same factor $p^{-\ii v}$. This is why we must first group the two ideals. For a rational prime $p$ put $\delta_p=d_{\PP}$ if $p$ splits and set $\delta_p=0$ otherwise. Either choice of $\PP$ over a split $p$ gives the same answer, since both differences in \eqref{eq:d} change sign. At an inert prime $(p)$ itself is prime, and at the ramified prime $2$ one has $(2)=(1+\ii)^2$ as ideals. In either case the unique prime above $p$ satisfies $\PP=\bar\PP$. Thus
+\begin{equation}
+ \sum_p|\delta_p|p^{-\sigma}
+ =\tfrac12\sum_{\PP}|d_{\PP}|q_{\PP}^{-\sigma}\gg L_\sigma .
+ \label{eq:rational}
+\end{equation}
+The coefficients $\delta_p$ are purely imaginary. In particular, one real sign for each rational prime suffices to align them.
+
+Choose $e(p)=\sgn(\im\delta_p)$ for $\delta_p\ne0$ and $e(p)=1$ otherwise. Extend $e$ completely multiplicatively to the positive integers. Form $L_\pm^e$ by inserting $e(\Nm\aaa)$ in \eqref{eq:euler}. The modified functions need not be automorphic. For real $\sigma>1$ the two Euler logarithms are conjugate. The continuous real function
+\begin{equation}
+ H_e(\sigma)=\frac{\log L_+^e(\sigma)-\log L_-^e(\sigma)}{\ii}
+ \label{eq:phase}
+\end{equation}
+tends to zero at infinity. We use the full logarithmic series, with no reduction modulo $2\pi$. For $(p)=\PP\bar\PP$ split, the linear terms at the two ideals contribute
+\begin{equation}
+ \frac{e(p)}{\ii p^\sigma}
+ (c_{\PP}-c_{\bar\PP})(\ch(\PP)-\ch(\PP)^{-1})
+ =\frac{|\delta_p|}{p^\sigma}.
+\end{equation} All other first-order contributions cancel and the higher powers stay bounded by the estimate following \eqref{eq:abs}. Therefore
+\begin{equation}
+ H_e(\sigma)=\sum_p|\delta_p|p^{-\sigma}+O(1)
+ \longrightarrow+\infty\qquad(\sigma\downarrow1).
+ \label{eq:div}
+\end{equation}
+For any $\eta>0$, choose an integer $m$ with $2\pi m>H_e(1+\eta)$ and $m>0$. Continuity supplies $\sigma_0\in(1,1+\eta)$ at which $H_e=2\pi m$. Exponentiation shows that $F^e=L_+^e-L_-^e$ vanishes at $\sigma_0$. It is not identically zero, since its coefficient at a split prime from \eqref{eq:d} remains nonzero.
+
+\subsection{Zeros of the Mellin amplitude by vertical translation}\label{sec:recurrence}
+
+How can the single frequency $t$ reproduce all these independent choices? A zero of a holomorphic function inside a contour on which it is nonzero persists under sufficiently small holomorphic perturbations. We need only approximate finitely many phases.
+
+Choose a closed disk $B_0$ of radius $a_0>0$ about $\sigma_0$, lying strictly inside $1<\re w<1+\eta$, whose boundary contains no zero of $F^e$. Let $b_0=\min_{\partial B_0}|F^e|>0$. For a real shift $v$, the factors multiplying the terms of norm $k$ in $F(w+\ii v)$ are $k^{-\ii v}$. We want these factors to approximate $e(k)$.
+
+By \eqref{eq:abs} and the ensuing absolute convergence we can truncate both differences at a common norm $M$ with each tail smaller than $b_0/4$ on the disk, uniformly in $v$. Only finitely many rational primes divide integers up to $M$. By continuity there is an open neighbourhood $U$ of the vector of signs in the corresponding product of unit circles such that
+\begin{equation}
+ (p^{-\ii v})_{p\le M}\in U\quad\Longrightarrow\quad
+ \max_{\partial B_0}|F(w+\ii v)-F^e(w)|<b_0 .
+ \label{eq:approx}
+\end{equation}
+It suffices to make the difference between the two truncated sums less than $b_0/2$ by approximating these finitely many phases.
+
+In any interval of sufficiently large length the admissible shifts occupy a positive fraction of the interval, uniformly in its starting point. To see this, take a nonzero integer vector $(k_p)_{p\le M}$. Unique factorisation gives $\omega=\sum_{p\le M}k_p\log p\ne0$. For all real $V$ and $Y>0$,
+\begin{equation}
+ \left|\frac1Y\int_V^{V+Y}\e^{-\ii v\omega}\dd v\right|
+ \le\frac{2}{Y|\omega|}.
+ \label{eq:uniform}
+\end{equation}
+Choose a continuous function on this product of circles, supported in $U$ and taking values in $[0,1]$, with positive integral for the product of uniform probability measures. Approximate it uniformly by trigonometric polynomials. By \eqref{eq:uniform} its average along the phases tends uniformly in $V$ to its integral, since only the constant Fourier coefficient survives. The average bounds the required fraction from below.
+
+For each admissible shift Rouch\'e's theorem places a zero of $F$ in $B_0+\ii v$. Restrict the shifts to $(V+a_0,V+Y-a_0)$. Each zero accounts for shifts of total length at most $2a_0$. Hence the number of \emph{distinct} zeros with $V<\im w<V+Y$ inside the chosen vertical strip is bounded below by a positive constant times $Y$ for all sufficiently large $Y$. This reasoning works equally well for arbitrary unit phases in place of the signs, whenever the modified difference has an isolated zero.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Take $\eta=\delta/2$, $V=0$ and $Y=T/2$. Equation~\eqref{eq:bridge} gives $t=2\im w$ and $\lambda=2\re w-1$. The gamma factors are regular and nonzero, and both Euler products are exponentials of convergent logarithms. Their equality gives \eqref{eq:strip} and Proposition~\ref{prop:profile} gives the common angular zero. Since $\im\zeta=-\lambda\ne0$, self-adjointness excludes \eqref{eq:hyp}.
+\end{proof}
+
+\subsection{How closely may we prescribe the weight?}\label{sec:substrip}
+
+Theorem~\ref{thm:main} by itself does not exclude the possibility that the admissible exponents above one form a sequence decreasing to one. We can obtain the analogue of the substrip result in Remark~2 of Booker and Thorne \cite{bt} directly from our moment estimates. The uniformity in \eqref{eq:uniform} will also control the gaps in frequency.
+
+\begin{corollary}\label{cor:dense}
+For each $f,n$ as in Theorem~\ref{thm:main} there exists $\delta_0>0$ with the following property. Given any nonempty open interval $I\subset(1,1+\delta_0)$, there is a length $\ell_I>0$ such that every interval of frequencies of length $\ell_I$ contains a $t$ for which $\mathcal A_n(t,\lambda)=0$ for some $\lambda\in I$.
+\end{corollary}
+
+\begin{proof}
+Instead of letting $\sigma$ vary, fix it near one and allow the signs in the proof to rotate in two groups. Put $a_p=|\delta_p|p^{-\sigma}$. By the local bound, $a_p\le8p^{\theta-\sigma}\le8$. Divide the primes into two sets with sums $A,B$ differing by at most eight. It suffices to assign each successive weight to the lighter set, since the discrepancy stays bounded by eight at each finite stage and the series converges.
+
+Multiply the signs $e(p)$ in the first set by a complex number $z$ of modulus one and those in the second by another such number $v$. Extend the modified phases completely multiplicatively and use the same phase at each norm in the two Euler products. Their logarithmic difference divided by $\ii$ is now
+\begin{equation}
+ Az+Bv+E(z,v),\qquad |E(z,v)|\le C .
+ \label{eq:twocircles}
+\end{equation}
+The sum over prime powers of order at least two gives a continuous remainder, with $C$ independent of $\sigma>1$ and the partition. The expression need no longer be real.
+
+Fix a positive integer $m$ with $d=2\pi m>C+8$. By \eqref{eq:rational}, $A+B>d+C$ throughout some interval $1<\sigma<1+\delta_0/2$. As $z$ traverses the unit circle, the curve in \eqref{eq:twocircles} winds once round $d$ for $v=1$ and does not wind round it for $v=-1$. To check that the error cannot change either winding number, observe that
+\begin{equation}
+ A-|B-d|=\min(A+B-d,A-B+d)>C,\qquad B+d-A>C.
+\end{equation}
+The unperturbed circles therefore stay more than $C$ from $d$. Multiplying $E$ by a parameter varying from zero to one cannot change either winding number. As $v$ moves continuously from $1$ to $-1$ on the unit circle, the change of winding number forces the curve to pass through $d$.
+
+Keep this partition and these phases fixed as $w$ varies. Exponentiating gives a zero of the resulting holomorphic difference at $w=\sigma$. The coefficient at the prime in \eqref{eq:d} has merely acquired a unit factor, so this zero is isolated. Choose $2\sigma-1$ in $I$ and a disk about $\sigma$ so small that $2\re w-1\in I$ throughout it, with no boundary zero. The uniform recurrence proved in Sec.~\ref{sec:recurrence} supplies a zero in every sufficiently long interval of $\im w$. Doubling the interval length gives the assertion for $t$.
+\end{proof}
+
+The distinction between an interval of weights and a prescribed weight is essential. Since $D_n$ is entire and not identically zero, it has at most countably many zeros. Thus the set of exponents which give exact cancellation is dense in $(1,1+\delta_0)$ and has Lebesgue measure zero.
+
+\section{Automorphic induction and the Ramanujan bound}\label{sec:gln}
+
+Why should the nonvanishing of the odd wave matter to an argument over $\Q$? We might try to apply the theorem of Booker and Thorne \cite{bt} to the two Euler products after transporting them from $K$ to $\Q$. We would have to check that each gives a cuspidal representation and that the two representations are inequivalent.
+
+\subsection{The two induced representations}
+
+Automorphic induction from $K$ to $\Q$ collects the local data above each rational prime in a representation of twice the rank. Base change goes in the opposite direction, restricting the local parameters to the extension. Denote the induced representations by $\Pi_\pm$. Write $\AI$ for induction and $\BC$ for base change. The symbol $\boxplus$ denotes an isobaric sum, whose standard $L$-function is the product of those of its constituents. The quadratic case of cyclic induction and base change \cite{ac} gives
+\begin{equation}
+ \Pi_\pm=\AI_{K/\Q}(\sigma_\pm),\qquad
+ \BC_{K/\Q}\Pi_\pm\simeq\sigma_\pm\boxplus\sigma_\pm^c .
+ \label{eq:AI}
+\end{equation}
+Induction of a unitary cusp form is cuspidal in this case precisely when its two conjugates are inequivalent. The central characters of $\sigma_\pm$ and $\sigma_\pm^c$ differ since $\ch^4\ne1$. Both $\Pi_\pm$ are therefore unitary cuspidal representations of $\GL_4(\A_\Q)$.
+
+If the two inductions were equivalent, uniqueness of the constituents in \eqref{eq:AI} would give either $\sigma_+\simeq\sigma_-$ or $\sigma_+\simeq\sigma_-^c$. Central characters exclude the former. Since $\ch^c=\ch^{-1}$, the latter would imply $\pi_f\simeq\pi_f^c$, contrary to \eqref{eq:d}. Here the nonvanishing of the odd wave is decisive.
+
+\subsection{Local Euler factors and the Ramanujan bound}
+
+At a finite place the Weil group consists of elements of the absolute Galois group acting on the algebraic closure of the residue field by integral powers of Frobenius. Those acting trivially form the inertia subgroup. We use the Frobenius convention in which the eigenvalues on an unramified parameter are the local parameters of Sec.~\ref{sec:primes}. In this argument we use compatibility with local induction at every prime. This identifies the Weil representation of $\Pi_\pm$ with the induction of that of $\sigma_\pm$ at a nonsplit prime, and with the direct sum over the two places at a split prime.
+
+For residue field size $q$ and Frobenius matrix $A$ on the inertia invariants the inverse factor is $\det(I-q^{-w}A)$. There is no further restriction by the nilpotent monodromy operator, since it vanishes for the unramified source and hence for its induction.
+
+Write $L_p$ and $L_{\PP}$ for the local factors over $\Q$ and $K$, respectively. The identity to be checked is
+\begin{equation}
+ L_p(w,\Pi_\pm)=\prod_{\PP\mid p}L_{\PP}(w,\sigma_\pm).
+ \label{eq:indlocal}
+\end{equation}
+At a split prime the parameter is a direct sum and the two determinants multiply. At an inert prime a rational Frobenius interchanges the two summands and its square acts on the first by the Frobenius matrix $A$ over $K$. In a basis transported from the first summand to the second, put $x=p^{-w}$. Block elimination gives
+\begin{equation}
+ \det\begin{pmatrix} I&-xA\\ -xI&I\end{pmatrix}
+ =\det(I-x^2A)=\det(I-p^{-2w}A).
+\end{equation}
+At $2$ inertia interchanges the two copies, since the parameter over $K$ is unramified and the extension is ramified. The inertia subgroup over $K$ acts trivially on both copies. Transport the first basis to the second by a rational inertia element outside this subgroup. Its square belongs to the subgroup, so in these bases it swaps the copies and the invariant space is the diagonal. A Frobenius lift in the subgroup for $K$ acts there by $A$, since the residue degree is one. This gives $\det(I-A2^{-w})$.
+
+Assume now that the finite local parameters of $\pi_f$ have modulus one. The same holds for the twists. Their unramified Weil representations are determined by a semisimple Frobenius matrix. Its integral powers are bounded, even for repeated eigenvalues. Induction preserves boundedness since the induced matrices permute two blocks on which the subgroup has bounded image. In particular the required bound holds on the inertia invariants at $2$. Theorem~1.2 of Booker and Thorne \cite{bt}, applied to the polynomial $P(X,Y)=X-Y$ and the two inequivalent inductions, now gives zeros in $\re w>1$. By \eqref{eq:indlocal} the difference is exactly $F$. Their Remarks~2 and~3 discuss abundance of zeros and weaker hypotheses.
+
+There are two relevant assertions in \texttt{gln} \cite{gln}. The first is the Hecke bound used conditionally in \eqref{eq:gln}. Since $c_{\PP}$ is real, $|c_{\PP}|\le2$ puts the roots of $Z^2-c_{\PP}Z+1$ on the unit circle, including the double roots at the endpoints. The second, in the transfer statement for multisets of cuspidal constituents, gives the rank, the local identity \eqref{eq:indlocal} and the Galois criterion used in \eqref{eq:AI}. The criterion asks whether the single constituent $\sigma_\pm$ has trivial stabiliser under conjugation. The central-character calculation above verifies this. Preservation of isobaricity alone would leave cuspidality undecided.
+
+Both applications to the classical wave require the comparison described in Appendix~\ref{app:adelic}. The argument of Sec.~\ref{sec:mainproof} is independent of that comparison. An assertion about the zeros of individual standard $L$-functions would leave open the equality of the two nonzero values in \eqref{eq:bridge}.
+
+\section{A unitary matrix element}\label{sec:operator}
+
+We have excluded the proposed identification of energy levels. Might $D_n$ itself be a transition amplitude? A matrix element of a strongly continuous one-parameter unitary group is the Fourier transform of a finite complex measure. In \eqref{eq:profile} we already have such a measure. How much of the spectrum does it determine?
+
+For a self-adjoint operator, its spectral projection on a Borel set $\Delta$ selects the part of a vector with spectral values in $\Delta$. The squared norm of this part defines the scalar spectral measure of the vector. Those vectors whose measures vanish on every set of Lebesgue measure zero form the absolutely continuous spectral subspace.
+
+\begin{prop}\label{prop:matrix}
+For each mode and harmonic of Theorem~\ref{thm:main} there exist a self-adjoint operator $Q$ and two vectors $a,b$ of finite norm such that
+\begin{equation}
+ D_n(t)=\langle a,\e^{\ii tQ}b\rangle,\qquad t\in\R.
+ \label{eq:matrix}
+\end{equation}
+Every self-adjoint generator giving this identity for all real $t$ has spectrum $\R$ and a nonzero absolutely continuous spectral subspace. A generator bounded on either side cannot give the exact identity even on a nonempty open interval of real $t$.
+\end{prop}
+
+\begin{proof}
+On $L^2(\R,\dd u)$ let $Q$ be multiplication by $u$ on the domain $\{v\in L^2(\R,\dd u): uv\in L^2(\R,\dd u)\}$. Take
+\begin{equation}
+ a(u)=|g_n(u)|^{1/2},\qquad
+ b(u)=\begin{cases}g_n(u)/|g_n(u)|^{1/2}& g_n(u)\ne0,\\
+ 0&g_n(u)=0.\end{cases}
+\end{equation}
+Both squared norms equal $\int_{\R}|g_n(u)|\dd u<\infty$. Their pointwise product $\bar a b$ is $g_n$, proving \eqref{eq:matrix}. The vectors have opposite parity and hence are orthogonal, as required by $D_n(0)=0$.
+
+For any other such representation with generator $Q'$ and fixed vectors $a',b'$, let $E_{Q'}$ denote the spectral projections. Define the complex cross measure $\nu(\Delta)=\langle a',E_{Q'}(\Delta)b'\rangle$. For disjoint Borel sets $\Delta_1,\ldots,\Delta_k$ write $E_j=E_{Q'}(\Delta_j)$. Orthogonality and Cauchy--Schwarz give
+\begin{equation}
+ \sum_j|\nu(\Delta_j)|
+ \le \sum_j\|E_ja'\|\,\|E_jb'\|
+ \le \left(\sum_j\|E_ja'\|^2\right)^{1/2}
+      \left(\sum_j\|E_jb'\|^2\right)^{1/2}
+ \le\|a'\|\,\|b'\|.
+\end{equation}
+The spectral theorem gives $D_n(t)=\int_\R\e^{\ii tu}\nu(\dd u)$ for every real $t$. By uniqueness of Fourier transforms of finite measures, $\nu(\dd u)=g_n(u)\dd u$.
+
+Since $g_n$ is real analytic and not identically zero, the total variation $|g_n(u)|\dd u$ has support $\R$. It is supported on the spectrum of $Q'$, which must therefore be $\R$. Let $N$ be a Lebesgue null set carrying the singular part of the scalar spectral measure of $a'$. Then $E_{Q'}(\R\setminus N)a'$ has absolutely continuous spectral measure. It is nonzero, since otherwise $\nu$ would be concentrated on $N$, whereas $\nu=g_n(u)\dd u$ is nonzero and absolutely continuous.
+
+Suppose instead that equality is known only on a nonempty open interval and that $Q'\ge mI$ for some real $m$. For any $Y>0$, the integrand $\e^{\ii\zeta u}$ in its spectral representation on $0\le\im\zeta\le Y$ is bounded on the spectrum by $\max(1,\e^{-mY})$. Dominated convergence gives continuity, and the same bound permits us to integrate round triangles in the upper half-plane under the spectral integral. The contour integrals vanish, giving holomorphy by Morera's theorem. The difference from the entire function $D_n$ vanishes on the interval. Schwarz reflection and the identity theorem give equality in the upper half-plane. Continuity would give \eqref{eq:matrix} on the whole real axis, contradicting the support just found. For an upper bound use the lower half-plane.
+\end{proof}
+
+In our construction $Q$ multiplies by $u$. Its unitary group changes the phase at each scale, leaving $u$ fixed. The dependence on the gravitational mode resides entirely in the two vectors. In particular neither $H_\tau$ nor $-H_\tau$ can generate this matrix element, even over a short interval. Here equality of complex amplitudes matters. An arbitrary zero-free multiplier, harmless in \eqref{eq:hyp}, may change the cross measure in \eqref{eq:matrix} or destroy the representation altogether.
+
+\section{Conclusion}\label{sec:end}
+
+Consider a single positive-frequency Wheeler--DeWitt mode of the four-dimensional Einstein--Maxwell--axion--dilaton billiard. With infinitely steep Dirichlet walls and the flat ordering of the constraint, the return amplitude of the rescaled wave has a single frequency $\eps$ in logarithmic gravitational time.
+
+Let us hold the clock fixed. Write the three spatial scale factors as $\e^{-\beta_j}$ and put $r^2=(\beta_1+\beta_3)/(\beta_1+\beta_2)$ with $r>0$. Reflection interchanges the second and third scale factors, takes $r$ to $1/r$ and reverses the sign of the wave. At equal weight and with no additional phase the two terms cancel. If we give each scale the weight $r^\lambda$ with real $\lambda\ne0$, no pair of nonzero terms can cancel, whatever Fourier frequency $t$ we choose in $\log r$. Yet the sum over all logarithmic scales can vanish.
+
+Take the nonzero odd part of a single full-level spherical Hecke--Maass cusp form of the Gaussian billiard and fix an azimuthal harmonic of order $4,8,\ldots$. The Fourier transform in $\log r$ of the coefficient of the first possible angular power at the axis is our Mellin amplitude. Weighting by $r^\lambda$ evaluates it at $t-\ii\lambda$. In an interval immediately above $\lambda=1$, the exponents admitting exact cancellation at some $t$ form a countable dense set. In every open subinterval such cancellations recur with bounded gaps in $t$, provided that $\lambda$ may vary within that subinterval. They occur at all polar angles for the chosen harmonic.
+
+In this range the wall requires the difference of two absolutely convergent Euler products. Varying $t$ multiplies both prime terms above a split rational prime by the same phase. Even with this restriction the two products attain the same nonzero value. The resulting nonreal zero cannot be an energy level of a self-adjoint Hamiltonian.
+
+Our conclusion concerns the \emph{whole} zero set. The argument neither selects nor excludes a spectral interpretation of a distinguished subset of the zeros. It leaves intact the oscillator construction for the individual Euler products \cite{dchy}. It also leaves open the effects of coherent superposition in a degenerate eigenspace and of relaxing the infinitely steep wall approximation.
+
+The Mellin amplitude itself is a matrix element of a unitary group. For fixed vectors, equality at all real frequencies determines a complex spectral measure supported on the whole real line. The generator has spectrum $\R$ and a nonzero absolutely continuous part. A generator bounded on either side cannot reproduce the complex amplitude even on an open interval. In particular the strictly positive Hamiltonian governing evolution in logarithmic gravitational time cannot do so. The gravitational frequency $\eps$ has remained real and fixed throughout the experiment.
+
+\appendix
+\section{The Dirichlet spectrum and the odd subspace}\label{app:sector}
+
+Could a sequence of normalised waves move arbitrarily far up the cusp at bounded energy? The horizontal walls prevent this. Denote the horizontal triangle by $T_0=\{0<x_2<x_1<1/2\}$. Its lowest Dirichlet eigenvalue is $20\pi^2$. Odd reflection in the diagonal identifies its Dirichlet modes with the antisymmetric modes of the square of side $1/2$. The lowest pair of distinct positive integers in the square sine basis is $(1,2)$, giving $4\pi^2(1^2+2^2)$.
+
+For $v$ smooth with compact support in the chamber interior write $x=(x_1,x_2)$ and $\mathcal E[v]=\int_{\B}y^{-1}(|\nabla_x v|^2+|\partial_y v|^2)\dd^2x\,\dd y$. At each height extend the horizontal function by zero to $T_0$. The triangle estimate gives
+\begin{equation}
+ \int_{T_0}|\nabla_x v|^2\dd^2 x
+ \ge20\pi^2\int_{T_0}|v|^2\dd^2 x.
+\end{equation}
+Multiply by $y^{-1}$ and integrate first over all heights and then over heights above $Y\ge1$. Since $y^{-1}\dd^2x\,\dd y=y^2\dd\mu$ and $y^2\ge1/2$ on $\B$, we obtain
+\begin{align}
+ \mathcal E[v]&\ge20\pi^2\int_{\B}|v|^2y^{-1}\dd^2x\,\dd y
+ \ge 10\pi^2\|v\|_{L^2(\B)}^2,\label{eq:lower}\\
+ \int_{\B\cap\{y>Y\}}|v|^2\,\dd\mu
+ &\le\frac{\mathcal E[v]}{20\pi^2Y^2}\qquad (Y\ge1).
+ \label{eq:tail}
+\end{align}
+Both inequalities extend by form closure. On the truncation $y<Y$ with $Y>1$ the metric is uniformly comparable with the Euclidean metric and the boundary is Lipschitz. From a sequence bounded in the form norm, Rellich compactness and diagonal extraction give a subsequence converging in $L^2$ on each truncation of integer height $Y\ge2$. The uniform bound \eqref{eq:tail} makes it Cauchy on the whole chamber. This proves compact resolvent. There are infinitely many modes with real $\eps$.
+
+Let $H^1$ denote the space of square-integrable functions with square-integrable weak gradient in the hyperbolic metric. Extend a function in the Dirichlet form domain to the two copies of the chamber in $X$ with opposite signs. The extension is in $H^1(X)$ since the traces agree at every common face. Conversely an odd function there has zero trace on the mirrors. Its restriction lies in the Dirichlet form domain. To see this in the cusp, take a smooth function $\xi$ equal to one on $(-\infty,0]$ and zero on $[1,\infty)$. Multiply by $\xi(\log y-\log Y)$ and let $Y\to\infty$. The hyperbolic gradient of the cutoff is bounded by $\|\xi'\|_\infty$. The error tends to zero in $H^1$ by square integrability of the function and its gradient. Truncate above the support of the cutoff, at a height greater than $\e Y$. The zero-trace approximation on this bounded domain gives the asserted form-domain membership. The same gluing applies on the cover at edges and vertices meeting finitely many chambers. 
+
+The extension doubles both the squared norm and the energy. Dividing it by $\sqrt2$ identifies the closed forms unitarily. The weak eigenvalue equation holds against odd tests by this identification. Against even tests both sides vanish by reflection symmetry. It therefore holds for all tests, so the lift is smooth across the walls by elliptic regularity.
+
+For the Hecke expansion we need finite multiplicity in the \emph{whole} cuspidal eigenspace on $X$. In the cusp lift a horizontal slice to the unit square torus. Its mean is zero. The nonconstant Fourier modes have horizontal eigenvalues at least $4\pi^2$, a bound unchanged on dividing both integrals by the order of the finite rotation group. Thus \eqref{eq:tail} holds for cuspidal functions of finite energy with $4\pi^2$ in place of $20\pi^2$ and with the norm and energy taken on $X$. On compact truncations use Rellich compactness on local finite covers. An orthonormal sequence of cusp eigenfunctions of one fixed eigenvalue would have bounded energy and a convergent subsequence, a contradiction.
+
+The commuting Hecke operators on this finite-dimensional space admit a joint orthogonal basis \cite{liu}. Project a basis expansion of the extended wave by $P_-$. The wave is unchanged, so the nonzero projections of the basis vectors span the odd eigenspace. No simplicity assumption is needed.
+
+\section{Angular resolution and convergence}\label{app:angle}
+
+\subsection{Bounds near the axis and at reciprocal scales}
+
+The prime recurrence \eqref{eq:rec} and the bound $|\alpha_{\PP,j}|\le q_{\PP}^{7/64}$ imply $|c_{\PP^k}|\le(k+1)q_{\PP}^{7k/64}$ by expansion of the quadratic Euler factor. Let $d$ count ideal divisors. Multiplication over primes gives $|c_\mu|\le d((\mu))|\mu|^{7/32}$. In particular the $c_\mu$ and the differences $b_\mu$ in \eqref{eq:coeff} have polynomial growth.
+
+For complex $v$, the integral representation of $J_n$ is $(v/2)^n/n!$ times the average of $\exp(\ii vx)$ for the probability density proportional to $(1-x^2)^{n-1/2}$ on $[-1,1]$. Consequently
+\begin{equation}
+ |J_n(v)|\le\frac{(|v|/2)^n}{n!}\e^{|\im v|}.
+ \label{eq:jbound}
+\end{equation}
+The representation
+\begin{equation}
+ K_{\ii\eps}(v)=\int_0^\infty\e^{-v\cosh x}\cos(\eps x)\,\dd x,\qquad \re v>0,
+\end{equation}
+gives $|K_{\ii\eps}(v)|\le K_0(\re v)\ll(\re v)^{-1/2}\e^{-\re v}$ for $\re v\ge1$. This follows from $\cosh x\ge1+x^2/2$. For real $0<v\le1$ the inequality $\cosh x\ge\e^x/2$ and the substitution $a=v\e^x/2$ give
+\begin{equation}
+ K_0(v)\le\int_{v/2}^\infty\e^{-a}\frac{\dd a}{a}
+ \le\log(2/v)+\int_1^\infty\e^{-a}\frac{\dd a}{a}.
+\end{equation} The series in \eqref{eq:g} thus converges normally on compact subsets of $\re r>0$, which proves the required real analyticity.
+
+Fix $0<\rad_0<\pi/2$. For $r\ge1$ and $\rad\le\rad_0$ the arguments $v=2\pi|\mu|r\cos\rad$ satisfy $v\ge2\pi\cos\rad_0>0$. By increasing the constant on a compact interval, we have $K_0(v)\le C_{\rad_0}\e^{-v}$ throughout this range. For $0<\rad\le\rad_0$ the angular integral thus satisfies
+\begin{equation}
+ \frac{|\psi_n(r,\rad)|}{\tan^n\rad}
+ \le C r^{n+1}\sum_{\mu\ne0}|b_\mu||\mu|^n\e^{-2\pi|\mu|r\cos\rad_0}
+ \le C' r^{n+1}\e^{-c_0r}
+\end{equation}
+with $c_0=\pi\cos\rad_0$, since $2|\mu|r\ge|\mu|+r$. The unscaled angular coefficient and its derivatives of order at most two in $u,\rad$ have the same type of bound with a possibly larger polynomial. Differentiating the plane wave brings down powers of $|\mu|r$, and powers of $\cosh x$ from differentiating the $K$ integral are absorbed by half its exponential. For $r<1$ use the corresponding bounds at $1/r$ by odd reflection. On a compact set of frequencies with $|\im\zeta|\le L$, we have $|\e^{\ii\zeta u}|\le\e^{L|u|}$. Even after multiplication by any fixed power of $|u|$ the resulting bound is integrable, owing to the factor $\exp(-c_0\e^{|u|})$ with some $c_0>0$. These bounds justify dominated convergence at the axis, the differentiations and the two integrations by parts in \eqref{eq:polar}.
+
+\subsection{The regular angular solution}
+
+Let \({}_2F_1\) be the Gauss hypergeometric function and put $s=1+\ii\zeta$, $a_\pm=(s+n\pm\ii\eps)/2$. For $0<\rad<\pi/2$ the full angular amplitude in our conventions is
+\begin{equation}
+ M_n(\zeta,\rad)=\frac{\pi}{2n!}(\cos\rad)^{1-s}(\tan\rad)^n\,
+ {}_2F_1(a_+,a_-;n+1;-\tan^2\rad)\,\xi_n^-(s).
+ \label{eq:angular}
+\end{equation}
+In \eqref{eq:ang}--\eqref{eq:mell} substitute $v=2\pi|\mu|r\cos\rad$ term by term for $\re s$ large. At fixed angle, \eqref{eq:jbound} and the two bounds on $K_0$ show that the absolute integral for the term indexed by $\mu$ is at most a constant times $|b_\mu||\mu|^{-\re s}$. This gives a summable majorant for sufficiently large $\re s$. With $\rho=\tan\rad$ the remaining integral is
+\begin{equation}
+ \int_0^\infty v^{s-1}K_{\ii\eps}(v)J_n(\rho v)\,\dd v
+ =2^{s-2}\frac{\rho^n}{n!}\Gamma(a_+)\Gamma(a_-)
+ {}_2F_1(a_+,a_-;n+1;-\rho^2).
+\end{equation}
+For $0<\rho<1$ insert the power series of $J_n$. The sum of the absolute values of its terms is $|J_n(\ii\rho v)|$. By \eqref{eq:jbound} this is at most $(\rho v/2)^n\e^{\rho v}/n!$, so the decay of $K$ permits termwise integration. The $j$th term has power $s+n+2j$ in the Mellin formula, producing the ratios $\Gamma(a_\pm+j)/\Gamma(a_\pm)$ and the denominator $j!(n+1)\cdots(n+j)$. Now allow $\rho$ to be complex. On compact subsets of $|\im\rho|<1$, \eqref{eq:jbound} gives an integrable bound at infinity after multiplication by $K_0(v)v^{\re s-1}$. At zero the majorant is a constant times $v^{\re s+n-1}(1+|\log v|)$, integrable for $\re s+n>0$. The integral is thus holomorphic throughout the strip, where $-\rho^2$ avoids the hypergeometric cut $[1,\infty)$. This continues the equality along the positive real axis. Equation~\eqref{eq:angular} then extends in $s$ by the cusp estimates and the entire dependence of the hypergeometric function on its upper parameters at a fixed negative real argument. The latter follows by continuing its power series along the negative real axis with the Gauss equation. Dividing by $(\tan\rad)^n$ and letting $\rad$ decrease to zero recovers the factor $2n!/\pi$ used in \eqref{eq:profile}.
+
+The angular multiplier in \eqref{eq:angular} is not identically zero for any $0<\rad<\pi/2$. At $s=-n+\ii\eps$ its hypergeometric factor is one, since $a_-=0$. As $D_n$ is not identically zero, the common zeros of Sec.~\ref{sec:mainproof} occur in a nontrivial harmonic at every such angle.
+
+\section{Normalisations and the adelic comparison}\label{app:constants}
+
+\subsection{The additive character and the first Fourier coefficient}
+
+We compare \eqref{eq:fourier} with the Fourier expansion of Liu and Qi \cite[Eqs.~(3.3)--(3.7)]{liu}. Extend the trace from $K$ to $\C$ by $\Tr_{K/\Q}z=2\re z$. For a complex frequency $\alpha$ the character $z\mapsto\exp(2\pi\ii\Tr_{K/\Q}(\alpha z))$ is periodic under $\OO$ precisely when the pairing with $1$ and $\ii$ is integral, i.e.\ when $2\re\alpha,2\im\alpha\in\Z$. This lattice is the inverse different $\mathfrak d^{-1}=\tfrac12\OO$, so the different is the ideal $\mathfrak d=(2\ii)$.
+
+For a nonzero $\mu\in\OO$ put $\alpha=\ii\mu/2$. Then
+\begin{equation}
+ \Tr_{K/\Q}(\alpha z)=\re(\ii\mu z),\qquad
+ (\alpha)\mathfrak d=(\mu),\qquad
+ 4\pi|\alpha|y=2\pi|\mu|y .
+\end{equation}
+In their expansion the height factor is $|\alpha|y/\sqrt{\Nm((\alpha)\mathfrak d)}=y/2$. With $C_f$ the proportionality constant in their Eq.~(3.7), this gives $h_\mu=(C_f/2)c_\mu$. We rescale $f$ to make $h_1=1$ in \eqref{eq:rec}, leaving the Hecke eigenvalues unchanged. Their spectral parameter $t_f$ occurs in the Bessel index $2\ii t_f$. Since $K_\nu=K_{-\nu}$, we may take $t_f=\eps/2$.
+
+\subsection{Local factors and the completed Mellin amplitude}
+
+An idèle is an invertible adèle. At each finite place our character is unramified, i.e.\ trivial on local units. It takes the value $\ch(\PP)$ on any generator of the local maximal ideal, called a uniformiser. On the diagonal image of $z\in K^\times$ these values multiply to $\e^{-\ii n\arg z}$ by \eqref{eq:char}. The factor at infinity must therefore be $\e^{+\ii n\arg z}$.
+
+At $\PP=(1+\ii)$ both twists give the sign $(-1)^{n/4}$. In particular for $n=4$ their common local factor is
+\begin{equation}
+ \left(1+c_{1+\ii}2^{-w}+2^{-2w}\right)^{-1}.
+\end{equation}
+The prime $2$ ramifies in $K$ although the representation over $K$ is unramified there.
+
+Choose the convention $\Gamma_{\C}(v)=2(2\pi)^{-v}\Gamma(v)$. For the rank-two twists of Sec.~\ref{sec:primes} define
+\begin{equation}
+ \Lambda_K(w,\sigma_\pm)=4^w
+ \prod_{\delta=\pm1}\Gamma_{\C}\left(w+\frac n2+\delta\frac{\ii\eps}{2}\right)L_\pm(w).
+ \label{eq:comp}
+\end{equation}
+The absolute discriminant is $4$ and the finite conductor is the unit ideal, giving $(4^2)^{w/2}=4^w$. Both signs of the angular character give the same shift $n/2$, as the Mellin integral \eqref{eq:mK} also shows. Since $4^w\cdot 4(2\pi)^{-2w-n}=4(2\pi)^{-n}\pi^{-2w}$, comparison with \eqref{eq:bridge} gives
+\begin{equation}
+ D_n(\zeta)=\frac{(2\pi)^n}{2}
+ \big[\Lambda_K(w,\sigma_+)-\Lambda_K(w,\sigma_-)\big],
+ \qquad w=\frac{1+\ii\zeta}{2}.
+ \label{eq:completeDiff}
+\end{equation}
+Omitting the factor two in $\Gamma_{\C}$ would multiply the prefactor on the right by four, leaving the zeros unchanged. The denominator of $w$ is fixed by the ideal norm.
+
+\subsection{The adelic lift, the Hecke sum and automorphic induction}\label{app:adelic}
+
+We now compare the classical operators with those in revision \texttt{9924a35} of \texttt{gln} \cite{gln}. Denote by $\A_{K,f}$ the finite adèles, by $\widehat{\OO}$ the product of the local integer rings and by $U_f=\GL_2(\widehat{\OO})$ the finite integral subgroup. Let $B$ be the upper triangular subgroup of $\GL_2$. Since $\OO$ is a principal ideal domain, we have
+\begin{equation}
+ \GL_2(\A_{K,f})=B(K)U_f .
+ \label{eq:triangular}
+\end{equation}
+At each place use integral column operations to make the matrix upper triangular, taking it to the identity wherever it belongs to the local integral group. The two diagonal idèles determine fractional ideals. Divide the rows by global generators of these ideals and remove the remaining diagonal units on the right. For the remaining upper right entry $x\in\A_{K,f}$ choose $0\ne a\in\OO$ with $ax\in\widehat{\OO}$. The Chinese remainder theorem gives $b\in\OO$ congruent to $ax$ modulo $a\widehat{\OO}$, so $x-b/a\in\widehat{\OO}$. This proves $\A_{K,f}=K+\widehat{\OO}$. We can thus subtract a multiple in $K$ of the second row from the first to make the upper right entry integral.
+
+By \eqref{eq:triangular}, left multiplication by $\GL_2(K)$ and right multiplication by $U_f$ reduce the finite component to one. Define the lift $\widehat f$ there by evaluating $f$ at the image of $(0,1)\in\HH^3$ under the remaining matrix at infinity. The ambiguity is left multiplication by $\GL_2(\OO)$, which acts through $\Gamma$. The lift is invariant under the centre, since every finite scalar idèle is a global scalar times an integral unit and scalars at infinity act trivially. It is continuous, nonzero and bounded by compactness off the cusp and exponential decay there.
+
+For $x\in\A_K$ put $N(x)=\left(\begin{smallmatrix}1&x\\0&1\end{smallmatrix}\right)$. With $\dd x$ the translation-invariant probability measure on the compact quotient $\A_K/K$, cuspidality requires
+\begin{equation}
+ \int_{\A_K/K}\widehat f(N(x)g)\,\dd x=0
+ \quad\text{for every }g\in\GL_2(\A_K).
+ \label{eq:adeliccusp}
+\end{equation}
+Left invariance gives periodicity under $K$. Conjugation by $B(K)$ rescales $x$ by a member of $K^\times$, an automorphism of the compact quotient preserving this measure. Thus \eqref{eq:triangular} reduces the assertion to finite component one. Representatives for the quotient form a complex period square times $\widehat{\OO}$, since $K\cap\widehat{\OO}=\OO$. Right invariance removes the integral finite translations. The remaining integral is the horizontal average in \eqref{eq:fourier}, which vanishes. Integration over any fundamental domain with any additive Haar measure gives a constant multiple of the same average. This verifies the vanishing required by \texttt{IsCuspForm}.
+
+At $\PP=(\varpi)$ denote the local integer ring by $\OO_{\PP}$ and put $U_{\PP}=\GL_2(\OO_{\PP})$. The cosets $mU_{\PP}$ in $U_{\PP}\diag(\varpi,1)U_{\PP}$ may be represented by
+\begin{equation}
+ m_\infty=\begin{pmatrix}1&0\\0&\varpi\end{pmatrix},
+ \qquad m_b=\begin{pmatrix}\varpi&b\\0&1\end{pmatrix},
+ \qquad b\bmod\varpi .
+\end{equation}
+The image lattices contain $\varpi\OO_{\PP}^2$ and reduce to the lines spanned by $(1,0)$ and $(b,1)$, respectively. These are all the lines in the residue plane. The line determines the lattice by inverse image and the lattice determines the coset, since any two bases differ by an integral invertible matrix.
+
+Each matrix belongs to the integral group at every other finite place. By left invariance under $\GL_2(K)$, right translation at $\PP$ acts at finite component one by $m^{-1}$ at infinity. The two kinds of images are
+\begin{equation}
+ (\varpi z,|\varpi|y),\qquad
+ ((z-b)/\varpi,y/|\varpi|).
+\end{equation}
+Changing $b$ to $-b$ recovers $\sqrt{q_{\PP}}T_{\PP}$. Left multiplication by $U_{\PP}$ permutes the cosets. The sum is therefore right $U_f$-invariant, so the eigenvalue identity holds at every finite component by \eqref{eq:triangular}.
+
+In the second conjunct of \texttt{Results.ramanujan\_selberg}, the field \texttt{hecke} bounds the unnormalised eigenvalue in rank $d$ at block size $j$ by $\binom dj q_{\PP}^{j(d-j)/2}$. With $d=2$, $j=1$ and the lift of $f$, this gives \eqref{eq:gln} subject to the comparison below.
+
+The second conjunct of \texttt{Results.base\_change\_induction\_strong\_artin} is \texttt{Transfers}. For each sign we apply it to the multiset consisting of the single unitary cuspidal representation $\sigma_\pm$. The clause \texttt{Induction} gives rank four and unitarity, \texttt{InductivityOfLAndEpsilon} gives \eqref{eq:indlocal}, and \texttt{Galois} gives \eqref{eq:AI} and the criterion for cuspidality used in Sec.~\ref{sec:gln}.
+
+These applications assume that the chosen copy of $K$, the lift, the coset action and, for transfer, the unitary cuspidal constituents, conjugation and local factors have been identified with their formal counterparts. We have neither independently rebuilt the Lean development nor formalised these identifications or the gravitational argument.
+
+\begin{thebibliography}{20}
+
+\bibitem{dchy}
+M.~De Clerck, S.~A.~Hartnoll and M.~Yang,
+\href{https://doi.org/10.1007/JHEP11(2025)160}{\emph{Wheeler--DeWitt wavefunctions for 5d BKL dynamics, automorphic $L$-functions and complex primon gases}},
+JHEP \textbf{11} (2025) 160, \href{https://arxiv.org/abs/2507.08788}{arXiv:2507.08788}.
+
+\bibitem{bkl}
+V.~A.~Belinskii, I.~M.~Khalatnikov and E.~M.~Lifshitz,
+\href{https://doi.org/10.1080/00018737000101171}{\emph{Oscillatory approach to a singular point in the relativistic cosmology}},
+Adv.\ Phys.\ \textbf{19} (1970) 525--573.
+
+\bibitem{dh}
+T.~Damour, M.~Henneaux and H.~Nicolai,
+\href{https://arxiv.org/abs/hep-th/0212256}{\emph{Cosmological billiards}},
+Class.\ Quantum Grav.\ \textbf{20} (2003) R145--R200.
+
+\bibitem{liu}
+S.-C.~Liu and Z.~Qi,
+\href{https://arxiv.org/abs/2201.02900}{\emph{Moments of central $L$-values for Maass forms over imaginary quadratic fields}}, \href{https://doi.org/10.1090/tran/8588}{doi:10.1090/tran/8588}. We use arXiv:2201.02900, Secs.~3.1--3.2 and Eqs.~(4.1)--(4.2).
+
+\bibitem{bt}
+A.~R.~Booker and F.~Thorne,
+\href{https://doi.org/10.2140/ant.2014.8.2027}{\emph{Zeros of $L$-functions outside the critical strip}},
+Algebra Number Theory \textbf{8} (2014) 2027--2042,
+\href{https://arxiv.org/abs/1306.6362}{arXiv:1306.6362}, with
+\href{https://msp.org/ant/2014/8-9/ant-v8-n9-x01-Correction-ZerosOfLFunctions.pdf}{correction to Lemma~2.1 (2018)}.
+
+\bibitem{righetti}
+M.~Righetti, \href{https://arxiv.org/abs/1412.6331}{\emph{Zeros of combinations of Euler products for $\sigma>1$}}, \href{https://doi.org/10.1007/s00605-015-0773-0}{Monatsh.\ Math.\ \textbf{180} (2016) 337--356}.
+
+\bibitem{bb}
+V.~Blomer and F.~Brumley,
+\href{https://arxiv.org/abs/1003.0559}{\emph{On the Ramanujan conjecture over number fields}},
+Ann.\ of Math.\ \textbf{174} (2011) 581--605, Definition 1 and Theorem 1.
+
+\bibitem{rs}
+H.~Jacquet and J.~A.~Shalika, \emph{On Euler products and the classification of automorphic forms I}, Amer.\ J.\ Math.\ \textbf{103} (1981) 499--558, and \emph{II}, ibid.\ 777--815.
+F.~Shahidi, \emph{On certain $L$-functions}, ibid.\ 297--355.
+
+\bibitem{walji}
+N.~Walji,
+\href{https://arxiv.org/abs/1308.1469}{\emph{Further refinement of strong multiplicity one for $\GL(2)$}}, \href{https://doi.org/10.1090/S0002-9947-2014-06103-5}{Trans.\ Amer.\ Math.\ Soc.\ \textbf{366} (2014) 4987--5007}, arXiv:1308.1469, p.~5.
+
+\bibitem{ram}
+D.~Ramakrishnan,
+\href{https://arxiv.org/abs/math/0007203}{\emph{Modularity of the Rankin--Selberg $L$-series, and multiplicity one for $\mathrm{SL}(2)$}},
+Ann.\ of Math.\ \textbf{152} (2000) 45--111, Theorem 4.2.1, p.~93.
+
+\bibitem{gln}
+\texttt{constantterm/gln}, revision
+\href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{\texttt{9924a35}}.
+\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L127-L144}{Main declarations},
+\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AutomorphicForms/GeneralLinear/EveryPlace/Statement.lean#L38-L63}{cusp forms and cosets},
+\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/AutomorphicForms/Eigenforms/Statement.lean#L72-L96}{Hecke bound},
+\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/AutomorphicForms/Eigenforms/TemperedBounds.lean#L31-L53}{local calculation} and
+\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/AutomorphicForms/Transfer/Statement.lean#L36-L59}{induction and Galois criterion}.
+
+\bibitem{ac}
+J.~Arthur and L.~Clozel, \href{https://www.claymath.org/library/cw/arthur/pdf/30.pdf}{\emph{Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula}},
+Annals of Mathematics Studies \textbf{120}, Princeton University Press (1989), Ch.~III, Theorems 4.2(e) and 6.2.
+
+\end{thebibliography}
+\end{document}
