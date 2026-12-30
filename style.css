@@ -154,3 +154,59 @@ footer .wrap{min-height:66px;font-size:14px}
 @media(max-width:990px){.menubar .repo{font-size:13px}}
 @media(max-width:900px){.menubar .repo{display:none}}
 @media(max-width:530px){.identity-mark{width:108px}}
+
+/* Small controls share the palette of the archive mark. */
+.wordmark{display:flex;align-items:center;gap:12px}
+.badge{width:28px;height:28px;flex:none}
+.menubar a[aria-current]::after{
+ content:"";display:inline-block;vertical-align:middle;position:relative;top:-1px;
+ height:7px;width:7px;border-radius:50%;margin-left:7px;border:1px solid #745121;
+ background:radial-gradient(circle at 35% 27%,#fff5b7 7%,#ffc14d 34%,#e08c13 70%,#79400c);
+ box-shadow:0 0 0 1px #cccbc6,0 1px 1px #fff
+}
+.access{
+ background:#efefeb;border:1px solid #b7bab6;border-radius:2px;
+ box-shadow:inset 0 1px 0 #fff,0 1px 1px #23281f14;
+ padding:15px 18px
+}
+.access h2{display:flex;align-items:center;gap:16px;margin:0 0 10px}
+.access h2::after{
+ content:"";display:block;margin-left:auto;width:38px;height:7px;
+ background:repeating-linear-gradient(-60deg,#383630 0 4px,#efc358 4px 8px)
+}
+.access .keycap{
+ flex:none;display:inline-grid;place-items:center;box-sizing:border-box;
+ width:31px;height:27px;color:#28383c;border:1px solid #979d99;border-radius:3px;
+ background:linear-gradient(#fdfdfb,#e1e3df);
+ box-shadow:inset 0 1px 0 white,0 1px #858a86,0 2px 1px #20251e16;
+ text-decoration:none
+}
+.access a{padding:5px 0;gap:12px}
+.access a:hover .keycap,.access a:focus-visible .keycap{
+ background:#fff6d8;border-color:#ae8944;color:#322914
+}
+.access a:active .keycap{
+ transform:translateY(1px);background:#dfddd5;box-shadow:inset 0 1px 2px #31342d42
+}
+.access svg{height:17px;width:17px}
+@media(max-width:990px){
+ .access{padding:13px 14px}
+ .access h2{gap:6px}.access h2::after{width:27px}
+}
+@media(max-width:840px){
+ .access h2{display:none}
+ .access{padding:8px 12px;row-gap:3px;column-gap:15px}
+ .access a{gap:7px}
+ .access .keycap{width:27px;height:25px}
+ .access svg{width:16px;height:16px}
+ .badge{width:24px;height:24px}.wordmark{gap:9px}
+}
+@media(max-width:530px){
+ .access{column-gap:6px}
+ .menubar a[aria-current]::after{height:5px;width:5px;margin-left:4px}
+}
+@media(max-width:360px){
+ .access{padding:6px}
+ .access a{font-size:13px;gap:5px}
+ .menubar a[aria-current]::after{display:none}
+}
