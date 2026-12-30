@@ -2,13 +2,15 @@
 
 **Problem II · Quantum cosmology and the Langlands programme**
 
-[Read the project pages](https://igormol-hep-th.github.io/quantum-cosmological-billiards/) · [Problem statement (PDF)](Problem-II.pdf) · [LaTeX source](Problem-II.tex)
+[Read the project pages](https://igormol-hep-th.github.io/quantum-cosmological-billiards/) · [Problem statement (PDF, 7 pages)](Problem-II.pdf) · [LaTeX source](Problem-II.tex)
 
-**[Solutions](https://igormol-hep-th.github.io/quantum-cosmological-billiards/solutions.html)** · [Full proofs (PDF, 17 pages)](Solutions.pdf) · [LaTeX source](Solutions.tex)
+**[Solutions](https://igormol-hep-th.github.io/quantum-cosmological-billiards/solutions.html)** · [Full proofs (PDF, 20 pages)](Solutions.pdf) · [LaTeX source](Solutions.tex)
 
-In the four-dimensional Einstein–Maxwell–axion–dilaton cosmological billiard, the eigenvalue $1+ε^2$ of the positive Dirichlet Laplacian fixes the gravitational frequency $ε>0$. Can the scale dependence of a **single** Wheeler–DeWitt mode encode a second spectrum?
+[A second spectrum for a single gravitational mode?](https://igormol-hep-th.github.io/quantum-cosmological-billiards/#motivation) In the four-dimensional Einstein–Maxwell–axion–dilaton billiard, reflection in a wall interchanges two spatial scale factors. The reflected amplitudes at reciprocal scales cancel in pairs. What happens if we give greater weight to one side of the wall than to the other?
 
-On the arithmetic quotient, reflection commutes with the Laplacian and exchanges the Hecke operators associated with conjugate Gaussian prime ideals. The Dirichlet projection therefore preserves each Laplace eigenspace but need not preserve a given system of Hecke eigenvalues. The question is whether the zeros of the completed Mellin amplitude of the projected mode, counted with multiplicity, can be precisely the eigenvalues of one self-adjoint Hamiltonian.
+Keep one gravitational mode and its angular harmonic $n$ fixed. Let $r$ denote the scale in configuration space and $t$ the frequency conjugate to $\log r$. Write $D_n(t)$ for the unweighted amplitude. Weighting the profile by $r^\lambda$ gives $\mathcal A_n(t,\lambda)=D_n(t-i\lambda)$. If the zeros of $D_n$ were precisely the energy levels of a self-adjoint Hamiltonian, this amplitude could never vanish for real $t$ and real $\lambda\ne0$.
+
+[The result of the experiment](https://igormol-hep-th.github.io/quantum-cosmological-billiards/solutions.html#weighted-amplitude) and [the proof of Theorem 3](https://igormol-hep-th.github.io/quantum-cosmological-billiards/Solutions.pdf#page=10).
 
 ## Chapters
 

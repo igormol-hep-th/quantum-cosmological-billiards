@@ -67,15 +67,134 @@ We ask whether the zeros of a transformed Wheeler--DeWitt mode can be the energy
 
 \section{A second spectrum for a single gravitational mode?}\label{sec:opening}
 
-Consider the four-dimensional Einstein--Maxwell--axion--dilaton model studied by De Clerck, Hartnoll and Yang \cite{dchy}. Near a spacelike singularity the sharp-wall approximation leads to a billiard on a chamber $\B\subset\HH^3$. Write $A_\B$ for its positive Dirichlet Laplacian. A Wheeler--DeWitt mode of frequency $\eps>0$ in logarithmic time $\tau$ has spatial profile $\psi$ satisfying $A_\B\psi=(1+\eps^2)\psi$. Let us fix $\eps$. In what sense could the dependence of a \emph{single} eigenfunction $\psi$ on scale encode a second spectrum?
+Suppose that we have prepared a quantum system in an energy eigenstate. Let us allow it to evolve for a time and calculate the amplitude for finding it in its initial state. If we repeat the experiment for different intervals of time and Fourier analyse the resulting amplitude, we shall recover a single frequency. How much could we learn about the other energy levels of the system from this experiment?
 
-Extend the wave across the walls by odd reflection. On the resulting arithmetic quotient the reflection $R$ commutes with the Laplacian. It exchanges the Hecke operators attached to conjugate prime ideals of the Gaussian integers. Thus the odd projection $P_-=(I-R)/2$ preserves each Laplace eigenspace but need not preserve a given system of Hecke eigenvalues.
+Consider now the wavefunction of the Universe in the neighbourhood of a spacelike singularity. We shall work with the four-dimensional Einstein--Maxwell--axion--dilaton model studied by De Clerck, Hartnoll and Yang \cite{dchy}. In the approximation in which the gravitational potentials become infinitely steep walls, the classical dynamics at a spatial point reduces to the motion of a particle in a region of three-dimensional hyperbolic space. The corresponding quantum problem requires the Wheeler--DeWitt wavefunction to vanish at the walls of this region.
 
-Let $f$ be a cuspidal eigenfunction of the Laplacian and all the Hecke operators, with $\psi=P_-f\ne0$. Resolve $\psi$ into azimuthal harmonics and take the Mellin transform in the scale $r$ on the covering space. Write $t$ for the variable conjugate to $\log r$. Could the zeros of the completed arithmetic factor of a single harmonic, counted with multiplicity, be precisely the eigenvalues of a self-adjoint Hamiltonian in $t$?
+A logarithmic radial coordinate in gravitational configuration space, which we denote by $\tau$, may be used as an internal clock. Write $\Psi$ for the Wheeler--DeWitt wavefunction and $\Phi=\e^\tau\Psi$ for the rescaled wave. On the positive-frequency branch, a mode of gravitational frequency $\varepsilon>0$, with spatial profile $\psi$, has the form
+\begin{equation}
+ \Phi(\tau)=\e^{-\ii \varepsilon\tau}\psi.
+ \label{intro:mode}
+\end{equation}
+For a normalised mode, our experiment over a time interval $\Delta\tau$ would therefore give
+\begin{equation}
+ \big\langle\Phi(\tau),\Phi(\tau+\Delta\tau)\big\rangle
+ =\e^{-\ii \varepsilon\Delta\tau}.
+ \label{intro:overlap}
+\end{equation}
 
-De Clerck, Hartnoll and Yang discuss the critical line after their Eq.~(4.19) and an auxiliary Hamiltonian in Sec.~6 of Ref.~\cite{dchy}. The spectral determinant is a stronger proposal we test here. Their Eq.~(5.11) identifies the essential difficulty. The two waves $f$ and $Rf$ give rise to two automorphic $L$-functions, and the Dirichlet condition requires us to take their difference. Even if each completed function had only real zeros in $t$, where could the two take the same nonzero value?
+Let us keep this mode fixed. Could we recover an entire spectrum of an auxiliary quantum system from the dependence of $\psi$ on the gravitational configuration, without advancing the clock at all?
 
-We shall find such coincidences at nonreal $t$ in a region where both Euler products converge absolutely. We then ask whether the same amplitude can be a matrix element of a unitary group and what its generator has to do with evolution in $\tau$.
+\subsection{Reflection and scale}
+
+To describe the experiment, write the three spatial scale factors in a local frame as $\e^{-\beta_1},\e^{-\beta_2},\e^{-\beta_3}$, and denote the dilaton by $\phi$. One of the walls of the billiard occurs when the second and third scale factors coincide. Reflection in this wall interchanges $\beta_2$ and $\beta_3$.
+
+Introduce a positive, dimensionless scale $r$ and its logarithm $u$ by
+\begin{equation}
+ r^2=\frac{\beta_1+\beta_3}{\beta_1+\beta_2},
+ \qquad u=\log r.
+ \label{intro:scale}
+\end{equation}
+The wall is at $u=0$, and reflection takes $u$ into $-u$. The remaining two coordinates at fixed $\tau$ may be chosen to be $\beta_1$ and $\phi$, both of which are unchanged by this reflection.
+
+Let us extend the wavefunction across the wall with a change of sign. If we compare its amplitudes at reciprocal scales, keeping the remaining coordinates fixed, we find
+\begin{equation}
+ \psi(-u,\beta_1,\phi)=-\psi(u,\beta_1,\phi).
+ \label{intro:reflection}
+\end{equation}
+All the information required for this comparison is contained in the wavefunction inside the billiard. The reflected configurations supply no independent initial data.
+
+We should like to examine separately the angular and scale dependence of the wave. For this purpose introduce polar coordinates $\rho,\varphi$ in the transverse plane by
+\begin{equation}
+ \rho \e^{\ii \varphi}=\e^{-\tau}\big(\sqrt{2}\,\beta_1+\ii\phi\big).
+ \label{intro:transverse}
+\end{equation}
+Two further walls enclose an angle of $\pi/4$ in this plane. Successive odd reflections in them imply invariance under a rotation through $\pi/2$. The first allowed positive azimuthal harmonic is consequently the fourth.
+
+Select this harmonic and examine its amplitude as we approach the axis $\rho=0$. More generally, for a positive harmonic number $n=4,8,\ldots$, let $g_n(u)$ denote the coefficient of the first possible angular power, with the normalisation
+\begin{equation}
+ g_n(u)=\frac{2n!}{\pi}
+ \lim_{\rho\downarrow0}\frac{1}{\rho^n}
+ \int_0^{2\pi}\e^{\ii n\varphi}\psi(u,\rho,\varphi)\,\dd\varphi .
+ \label{intro:harmonic}
+\end{equation}
+The reflection law \eqref{intro:reflection} gives $g_n(-u)=-g_n(u)$.
+
+We can now perform a simple experiment on the amplitudes of our chosen mode. Let us add the contributions from all logarithmic scales, assigning equal weights to equal intervals of $u$. The answer vanishes, since the contributions from opposite sides of the wall cancel in pairs.
+
+What happens if we give greater weight to one side of the wall than to the other?
+
+\subsection{A test of the spectral interpretation}
+
+Let $\lambda$ be a real parameter specifying the weight $r^\lambda$ assigned to scale $r$, and let $t$ be the real frequency with which we resolve oscillations in $u$. Denote the resulting amplitude by $\mathcal A_n(t,\lambda)$. We have
+\begin{equation}
+ \begin{aligned}
+ \mathcal A_n(t,\lambda)
+ &=\int_{-\infty}^{\infty}\e^{\ii tu}\e^{\lambda u}g_n(u)\,\dd u\\
+ &=\int_0^\infty\left[\e^{(\lambda+\ii t)u}-\e^{-(\lambda+\ii t)u}\right]g_n(u)\,\dd u .
+ \end{aligned}
+ \label{intro:weighted}
+\end{equation}
+For $\lambda\ne0$, the two nonzero contributions from any pair of reciprocal scales have unequal absolute values. No choice of their relative phase can make them cancel.
+
+\emph{Can the sum over all scales nevertheless vanish?}
+
+There is a reason for suspecting that this question may have something to do with the spectrum of a Hamiltonian.
+
+De Clerck, Hartnoll and Yang showed that resolving the gravitational wavefunction into eigenfunctions of rotations and dilatations leads to certain automorphic $L$-functions. They also discussed the possibility of associating an auxiliary quantum system with the nontrivial zeros of these functions. Such a system would be distinct from the gas of oscillators indexed by complex primes which they constructed to represent the corresponding Euler products \cite[Secs.~4.2, 5 and 6]{dchy}.
+
+Let us examine a precise version of the former possibility.
+
+Denote the unweighted amplitude by $D_n(t)=\mathcal A_n(t,0)$. We shall establish that, for the class of modes considered below, $g_n$ decreases faster than every exponential at both ends of the real axis. Consequently $D_n$ extends to an entire function of its frequency, and the weighted experiment gives
+\begin{equation}
+ \boxed{\displaystyle \mathcal A_n(t,\lambda)=D_n(t-\ii\lambda).}
+ \label{intro:shift}
+\end{equation}
+
+Suppose that the zeros of $D_n$, counted with multiplicity, were precisely the energy levels of a self-adjoint Hamiltonian with discrete spectrum. Since every energy level would be real, we should have
+\begin{equation}
+ \boxed{\displaystyle \mathcal A_n(t,\lambda)\ne0
+ \quad\text{for every real }t\text{ and every real }\lambda\ne0.}
+ \label{intro:prediction}
+\end{equation}
+Thus a proposal concerning the existence of an auxiliary Hamiltonian makes a definite prediction about the result of an experiment on a single gravitational mode. Both parameters in this experiment are real.
+
+This thought experiment presupposes knowledge of the complex gravitational wavefunction, including its relative phases. Whether an observer could measure the weighted amplitude by a procedure intrinsic to quantum gravity remains open.
+
+\subsection{The rôle of the Dirichlet condition}
+
+There is, however, a difficulty peculiar to the gravitational problem.
+
+The symmetries of the reflected billiard admit a family of mutually commuting operators, called Hecke operators, each of which sums the values of a wavefunction at finitely many arithmetically related points. These operators commute with the Laplacian. Reflection in a wall preserves the Laplace eigenvalue but can interchange distinct Hecke eigenvalues.
+
+Choose a simultaneous eigenfunction $f$ of the Laplacian and the Hecke operators, with vanishing constant Fourier coefficient at the noncompact end of the billiard. Let $R$ denote the reflection acting on the corresponding arithmetic quotient. The gravitational mode we shall examine is the nonzero odd projection
+\begin{equation}
+ \psi=\frac12(f-Rf).
+ \label{intro:odd}
+\end{equation}
+
+As De Clerck, Hartnoll and Yang found in their Eq.~(5.11)~\cite{dchy}, the two terms in this expression give rise to two $L$-functions. The Dirichlet condition requires us to take their difference.
+
+Suppose, for the sake of argument, that the generalised Riemann hypothesis held for each of these functions separately. It would tell us where each function could vanish. What would it tell us about the points at which the two functions take the \emph{same nonzero value}?
+
+This is the question upon which the proposed spectral interpretation depends.
+
+We shall prove that the prediction \eqref{intro:prediction} fails for every nonzero odd projection of a single full-level spherical Hecke--Maass cusp eigenform of the Gaussian billiard and every positive angular harmonic allowed by its rotational symmetry. For every $\delta>0$, there are infinitely many distinct pairs of real numbers $t,\lambda$, with
+\begin{equation}
+ 1<\lambda<1+\delta,\qquad
+ \mathcal A_n(t,\lambda)=0.
+ \label{intro:zeros}
+\end{equation}
+The cancellations occur in a region where both Euler products converge absolutely and neither vanishes. The proof uses estimates on the second and fourth moments of the prime coefficients and requires neither the full Ramanujan conjecture nor the generalised Riemann hypothesis.
+
+The same amplitude admits a different Hamiltonian interpretation. We shall construct a self-adjoint generator $Q$ and two vectors $a,b$ of finite norm for which
+\begin{equation}
+ D_n(t)=\langle a,\e^{\ii tQ}b\rangle\qquad(t\in\mathbb R).
+ \label{intro:matrix}
+\end{equation}
+Every self-adjoint generator realising this identity must have the entire real line as its spectrum. The Hamiltonian governing evolution in logarithmic gravitational time on the positive-frequency branch is bounded below. It cannot realise \eqref{intro:matrix}.
+
+The gravitational frequency has remained real and fixed throughout our experiment. The nonreal zeros of the transformed wave express a cancellation between contributions from different gravitational configurations. They imply no instability of the Wheeler--DeWitt mode.
 
 \section{The gravitational billiard}\label{sec:geometry}
 \subsection{The constraint and the walls}
@@ -190,7 +309,7 @@ With $r$ as in \eqref{eq:change}, write
  z=r\sin\rad\,\e^{\ii\varphi},\qquad y=r\cos\rad,\qquad
  0\leq\rad<\pi/2,\qquad u=\log r .
 \end{equation}
-Let $n$ label angular harmonics and choose the following Fourier conventions,
+Thus $\rho=\tan\rad$ in \eqref{intro:transverse}. Let $n$ label angular harmonics and choose the following Fourier conventions,
 \begin{align}
  \psi_n(r,\rad)&=\int_0^{2\pi}\e^{\ii n\varphi}\psi(z,y)\,\dd\varphi,
  \label{eq:ang}\\
@@ -285,7 +404,8 @@ Equality of the two angular phases would imply $(\varpi/\bar\varpi)^n=1$. This w
 
 For the first allowed positive harmonic, take $n=4$ and $5=(2+\ii)(2-\ii)$. The angular factor at $(2+\ii)$ is $(2-\ii)^4/25=(-7-24\ii)/25$. Hence the coefficient of $5^{-w}$ in the difference is $-48\ii(c_{2+\ii}-c_{2-\ii})/25$. The wall tests the difference between the two Hecke eigenvalues. This particular prime need not distinguish them. Section~\ref{sec:mainproof} proves that sufficiently many primes do.
 
-\begin{table}[ht]
+\newpage
+\begin{table}[!ht]
 \caption{\label{tab:dict}The physical quantities and their mathematical representatives. The first two rows refer to evolution in $\tau$. The others analyse one fixed mode.}
 \centering\small
 \renewcommand{\arraystretch}{1.27}
@@ -312,7 +432,6 @@ Fix the mode $\psi$ and the harmonic $n$ in Table~\ref{tab:dict}. Vary $t$. A sp
 \end{equation}
 We allow the space, $H$ and $h_0$ to depend on both $f$ and $n$. Even agreement on a real interval would give the entire identity by uniqueness. Matching only the real zeros would be a weaker question.
 
-\clearpage
 \begin{theorem}[Zeros of a projected mode]\label{thm:main}
 Let $f$ be a full-level spherical Hecke--Maass cusp eigenform on $\PGL_2(\Z[\ii])\backslash\HH^3$ with $P_-f\ne0$. For every positive $n\in4\Z$ and every $\eta>0$ there is a constant $c_{f,n,\eta}>0$ such that, for all sufficiently large $T$, the number of distinct zeros of $F$ in
 \begin{equation}
@@ -321,6 +440,8 @@ Let $f$ be a full-level spherical Hecke--Maass cusp eigenform on $\PGL_2(\Z[\ii]
 \end{equation}
 is at least $c_{f,n,\eta}T$. Both $L$-functions are nonzero there. In particular, $D_n$ has infinitely many zeros in $-1-2\eta<\im t<-1$. No identity of the form \eqref{eq:hyp} is possible.
 \end{theorem}
+
+To recover \eqref{intro:zeros}, take $\eta=\delta/2$ and use \eqref{intro:shift} with $\lambda$ equal to the negative of the imaginary part of each such zero.
 
 The obstruction concerns zeros outside the strip of the individual functions. It makes no claim about the proportion of zeros on the central line or about the existence of a Hamiltonian for an individual Euler product.
 
